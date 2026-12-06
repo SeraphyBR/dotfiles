@@ -9,6 +9,6 @@ Shared NixOS and Home Manager modules imported across hosts.
 
 ## Home Manager modules (`home/`)
 
-- [`home/common.nix`](home/common.nix) — Shared user defaults: Git identity, Neovim, global CLI utilities, XDG directories, and global Kitty binary (without attaching Awesome Legacy's `kitty.conf`).
+- [`home/common.nix`](home/common.nix) — Shared user defaults: Git identity, global CLI utilities, XDG directories, and global Kitty binary (without attaching Awesome Legacy's `kitty.conf`).
 
 Host-specific configuration stays in [`nix/hosts/`](../hosts/README.md), and profile-specific desktop configuration lives in [`ricing/`](../../ricing/README.md).
