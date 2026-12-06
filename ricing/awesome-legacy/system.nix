@@ -44,6 +44,7 @@
   security.polkit.enable = true;
   security.pam.services.seraphybr.enableGnomeKeyring = true;
   services.gnome.gnome-keyring.enable = true;
+  programs.dconf.enable = true;
 
   virtualisation.libvirtd.enable = true;
   users.users.seraphybr.extraGroups = [ "libvirtd" ];

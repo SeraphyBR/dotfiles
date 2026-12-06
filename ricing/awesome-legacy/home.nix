@@ -12,7 +12,10 @@
       ".zlogin".source = ./home/.zlogin;
       ".p10k.zsh".source = ./home/.p10k.zsh;
       ".ideavimrc".source = ./home/.ideavimrc;
-      ".xinitrc".source = ./home/.xinitrc;
+      ".xinitrc" = {
+        source = ./home/.xinitrc;
+        executable = true;
+      };
     };
 
     services.picom = {
