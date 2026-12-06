@@ -15,6 +15,8 @@
   hardware.steam-hardware.enable = true;
   hardware.pulseaudio.enable = false;
 
+  services.xserver.videoDrivers = [ "modesetting" ];
+
   nix.settings.max-jobs = lib.mkDefault 8;
   powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
 

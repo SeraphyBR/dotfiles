@@ -1,5 +1,5 @@
-local home = "/home/seraphybr/"
-local scripts = home .. "Git/dotfiles/scripts/"
+local home = (os.getenv("HOME") or "/home/seraphybr") .. "/"
+local scripts = home .. ".local/share/awesome-legacy/scripts/"
 local wallpapers = home .. ".local/share/wallpapers/desktop"
 
 return {

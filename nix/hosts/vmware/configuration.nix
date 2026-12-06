@@ -1,4 +1,4 @@
-# System configuration copied from the running VMware VM and kept as its own host.
+# VMware guest system configuration.
 { config, lib, pkgs, ... }:
 
 {
@@ -10,9 +10,7 @@
 
   fonts.packages = with pkgs; [
     fira-code
-    (nerdfonts.override {
-      fonts = [ "FiraCode" ];
-    })
+    nerd-fonts.fira-code
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -57,7 +55,7 @@
   virtualisation.vmware.guest.enable = true;
   virtualisation.vmware.guest.headless = false;
 
-  # Keep this VMware FUSE workaround intact while changing desktop generations.
+  # Preserve VMware FUSE vmblock mount across desktop specialisations.
   systemd.mounts = lib.mkForce [
     {
       what = "tmpfs";
@@ -99,15 +97,13 @@
 
   system.stateVersion = "26.11";
 
-  # GNOME remains the normal boot. This alternate system configuration brings
-  # up the old X11/Awesome desktop without replacing the working base system.
+  # Keep GNOME as the default boot entry and expose Awesome Legacy as a specialisation.
   specialisation.awesome-legacy.configuration = {
     imports = [ ../../../ricing/awesome-legacy/system.nix ];
 
     services.displayManager.gdm.enable = lib.mkForce false;
     services.desktopManager.gnome.enable = lib.mkForce false;
-    # This VM-only alternative logs into the test desktop after the boot entry
-    # is selected, so it can be exercised over the VM's graphical session.
+    # Auto-login when booting the Awesome Legacy test specialisation.
     services.displayManager.autoLogin = {
       enable = true;
       user = "seraphybr";
@@ -116,11 +112,6 @@
     services.xserver.xkb.layout = lib.mkForce "br,us";
     services.xserver.xkb.variant = lib.mkForce "abnt2,intl";
     services.xserver.xkb.options = lib.mkForce "grp:shifts_toggle";
-
-    fonts.packages = with pkgs; [
-      font-awesome_4
-      material-design-icons
-    ];
 
     home-manager.users.seraphybr.imports = [
       ../../../ricing/awesome-legacy/home.nix

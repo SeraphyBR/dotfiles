@@ -1,27 +1,32 @@
 { config, lib, pkgs, ... }:
 
 {
+  services.libinput.enable = true;
+
   services.xserver = {
     enable = true;
-    videoDrivers = [ "modesetting" ];
-    layout = "br,us";
-    xkbVariant = "abnt2,intl";
-    xkbOptions = "grp:shifts_toggle";
-    libinput.enable = true;
+    xkb = {
+      layout = "br,us";
+      variant = "abnt2,intl";
+      options = "grp:shifts_toggle";
+    };
     desktopManager.xterm.enable = false;
-    displayManager.lightdm.enable = true;
-    displayManager.lightdm.greeters.gtk = {
+    displayManager.lightdm = {
       enable = true;
-      theme = {
-        package = pkgs.vimix-gtk-themes;
-        name = "vimix-dark-laptop-beryl";
+      background = ./assets/grub-splash.jpg;
+      greeters.gtk = {
+        enable = true;
+        theme = {
+          package = pkgs.vimix-gtk-themes;
+          name = "vimix-dark-laptop-beryl";
+        };
+        cursorTheme = {
+          package = pkgs.bibata-cursors;
+          name = "Bibata_Oil";
+          size = 24;
+        };
+        indicators = [ "~clock" "~spacer" "~session" "~language" "~a11y" "~power" ];
       };
-      cursorTheme = {
-        package = pkgs.bibata-cursors;
-        name = "Bibata_Oil";
-        size = 24;
-      };
-      indicators = [ "~clock" "~spacer" "~session" "~language" "~a11y" "~power" ];
     };
     displayManager.sessionCommands = ''
       ${pkgs.xorg.xrdb}/bin/xrdb -merge $HOME/.Xresources
@@ -94,10 +99,5 @@
     "vt.default_blu=0x4c,0x6c,0x4c,0x77,0x4f,0xf4,0xff,0xff,0xa7,0x6d,0xee,0x77,0x5c,0xf4,0xff,0xff"
   ];
 
-  boot.loader.grub.splashImage =
-    if config.boot.loader.grub.enable then ./assets/grub-splash.jpg else null;
-
-  config = lib.mkIf (config.boot.loader.grub.splashImage != null) {
-    services.displayManager.lightdm.background = config.boot.loader.grub.splashImage;
-  };
+  boot.loader.grub.splashImage = lib.mkIf config.boot.loader.grub.enable ./assets/grub-splash.jpg;
 }

@@ -1,11 +1,10 @@
-# Home Manager additions used only by the legacy Awesome specialisation.
+# Home Manager configuration for the Awesome Legacy profile.
 { lib, osConfig, pkgs, ... }:
 
 {
   imports = [ ./programs.nix ];
 
-  # Y530 has other desktop specialisations. Keep this user's legacy dotfiles
-  # and apps active only when the Awesome system profile is enabled.
+  # Scope dotfiles and desktop theming to hosts/specialisations running AwesomeWM.
   config = lib.mkIf (osConfig.services.xserver.windowManager.awesome.enable) {
     home.file = {
       ".zshrc".source = ./home/.zshrc;
@@ -57,6 +56,7 @@
     xdg.configFile."rofi".source = ./home/.config/rofi;
     xdg.configFile."qutebrowser".source = ./home/.config/qutebrowser;
     xdg.configFile."zathura".source = ./home/.config/zathura;
+    xdg.dataFile."awesome-legacy/scripts".source = ./scripts;
     xdg.dataFile."wallpapers".source = ../../home/wallpapers;
 
     xresources.properties = {

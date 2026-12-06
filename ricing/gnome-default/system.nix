@@ -1,5 +1,4 @@
-# The VMware's normal desktop stays GNOME; Awesome Legacy is an opt-in boot
-# specialisation layered on top of this host configuration.
+# GNOME Shell desktop environment and GDM display manager.
 { ... }:
 
 {

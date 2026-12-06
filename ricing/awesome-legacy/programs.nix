@@ -1,5 +1,4 @@
-# Programs used by the old X11/Awesome setup. The same condition also keeps
-# these apps out of the Y530's alternate desktop entries.
+# Packages for the Awesome Legacy profile, enabled only when AwesomeWM is active.
 { lib, osConfig, pkgs, ... }:
 
 {
@@ -14,6 +13,7 @@
       glxinfo
       hacksaw
       hsetroot
+      libnotify
       mpd
       mpc
       mpv

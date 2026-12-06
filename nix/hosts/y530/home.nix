@@ -8,7 +8,7 @@
     noto-fonts
     noto-fonts-cjk
     corefonts
-    (nerdfonts.override { fonts = [ "FiraCode" ]; })
+    nerd-fonts.fira-code
   ];
 
   home-manager.useUserPackages = true;
