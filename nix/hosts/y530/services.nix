@@ -1,16 +1,7 @@
-{ config, pkgs, ... }:
+# Host-specific hardware services for the Y530.
+{ ... }:
 
 {
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  services.openssh.enable = true;
   services.blueman.enable = true;
-
   services.thermald.enable = true;
-
 }

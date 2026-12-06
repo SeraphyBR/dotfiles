@@ -37,7 +37,7 @@ The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`
 | Vídeo Player      | [MPV](https://mpv.io/)                                                                                                            |
 | Sound Visualizer  | [Cava](https://github.com/karlstav/cava)                                                                                          |
 | File Manager      | [Ranger](https://github.com/ranger/ranger) with [Icons](https://github.com/alexanderjeurissen/ranger_devicons)                    |
-| Image Viewer      | [Sxiv](https://github.com/muennich/sxiv) / [ueberzug](https://github.com/seebye/ueberzug) (for preview in Ranger)                 |
+| Image Viewer      | [Sxiv](https://github.com/muennich/sxiv) / [Kitty](https://sw.kovidgoyal.net/kitty/index.html) (native image preview in Ranger)   |
 | PDF Viewer        | [zathura](https://github.com/pwmt/zathura)                                                                                        |
 | Wallpaper Setter  | [hsetroot](https://github.com/himdel/hsetroot)                                                                                    |
 | Screenshot tool   | [Shotgun](https://github.com/neXromancers/shotgun) + [Hacksaw](https://github.com/neXromancers/hacksaw)                           |

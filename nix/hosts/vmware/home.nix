@@ -1,36 +1,13 @@
-# Home Manager base for the existing VMware installation.
-{ pkgs, ... }:
+# Home Manager configuration for the VMware guest.
+{ ... }:
 
 {
-  imports = [ ../../modules/home/common-dotfiles.nix ];
+  imports = [ ../../modules/home/common.nix ];
 
-  home.username = "seraphybr";
-  home.homeDirectory = "/home/seraphybr";
   home.stateVersion = "26.11";
 
-  home.packages = with pkgs; [
-    git
-    ripgrep
-    fd
-    bat
-    eza
-    htop
-    jq
-    wget
-    curl
-  ];
-
   home.shellAliases = {
-    ll = "eza -lah";
-    ls = "eza";
     rebuild = "sudo nixos-rebuild switch --flake ~/Git/dotfiles#vmware";
     update = "sudo nix flake update --flake ~/Git/dotfiles";
-  };
-
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
   };
 }

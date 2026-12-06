@@ -13,7 +13,6 @@
   hardware.bluetooth.enable = true;
   hardware.xpadneo.enable = true;
   hardware.steam-hardware.enable = true;
-  services.pulseaudio.enable = false;
 
   services.xserver.videoDrivers = [ "modesetting" ];
 

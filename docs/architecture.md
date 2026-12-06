@@ -17,7 +17,7 @@
   - `programs.nix` — Profile-specific user applications.
   - `home.nix` — Home Manager theming, dotfile links, and declarative script/wallpaper links.
   - `home/`, `scripts/`, `assets/` — Non-Nix dotfiles, helper scripts, and profile artwork.
-- [`nix/modules/`](../nix/modules/README.md) — Modules intentionally shared across hosts or profiles (currently Home Manager only).
+- [`nix/modules/`](../nix/modules/README.md) — Shared NixOS ([`nixos/common.nix`](../nix/modules/nixos/common.nix), [`nixos/dev.nix`](../nix/modules/nixos/dev.nix)) and Home Manager ([`home/common.nix`](../nix/modules/home/common.nix)) modules imported across hosts.
 - [`nix/overlays/`](../nix/overlays/README.md) — Nixpkgs overlays and pinned package derivations.
 - [`home/`](../home/) — Shared user assets outside individual ricing profiles (wallpapers and Zed config).
 - [`docs/`](README.md) — Markdown architecture docs and README image assets.
@@ -26,7 +26,7 @@
 
 Global or shared package installation is kept separate from legacy dotfile ownership:
 
-- **Zsh** and **Neovim** are enabled at host level, and **Kitty** is installed globally via [`common-dotfiles.nix`](../nix/modules/home/common-dotfiles.nix).
+- **Zsh**, **Neovim**, **Fastfetch**, and dev toolchains are enabled globally via [`nixos/common.nix`](../nix/modules/nixos/common.nix), and **Kitty** plus base CLI tools are installed globally via [`home/common.nix`](../nix/modules/home/common.nix).
 - Their customized configs (`.zshrc`, `.zshenv`, `.zlogin`, `.p10k.zsh`, `kitty.conf`, `nvim/`) belong exclusively to [`awesome-legacy`](../ricing/awesome-legacy/README.md), alongside `awesome`, `rofi`, `ranger`, `cava`, `mpd`, `ncmpcpp`, `zathura`, `qutebrowser`, and legacy scripts.
 - [`awesome-legacy/home.nix`](../ricing/awesome-legacy/home.nix) and [`awesome-legacy/programs.nix`](../ricing/awesome-legacy/programs.nix) gate these dotfiles and packages on `osConfig.services.xserver.windowManager.awesome.enable` so they do not leak into other desktop profiles.
 

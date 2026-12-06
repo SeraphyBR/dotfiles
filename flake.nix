@@ -5,7 +5,7 @@
     # Include pinned Git submodules (Awesome extensions and ranger plugin).
     self.submodules = true;
 
-    # Keep the VM on the exact NixOS release family it currently runs.
+    # Keep hosts aligned on the NixOS 26.11 release family.
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     home-manager = {
@@ -15,37 +15,37 @@
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }:
-    {
-      nixosConfigurations = {
-        vmware = nixpkgs.lib.nixosSystem {
-          system = "aarch64-linux";
+    let
+      mkHost = { system, hostConfig, homeConfig }:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
           specialArgs = { inherit inputs; };
 
           modules = [
-            ./nix/hosts/vmware/configuration.nix
+            hostConfig
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "hm-backup";
               home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.seraphybr = import ./nix/hosts/vmware/home.nix;
+              home-manager.users.seraphybr = import homeConfig;
             }
           ];
         };
+    in
+    {
+      nixosConfigurations = {
+        vmware = mkHost {
+          system = "aarch64-linux";
+          hostConfig = ./nix/hosts/vmware/configuration.nix;
+          homeConfig = ./nix/hosts/vmware/home.nix;
+        };
 
-        y530 = nixpkgs.lib.nixosSystem {
+        y530 = mkHost {
           system = "x86_64-linux";
-          specialArgs = { inherit inputs; };
-
-          modules = [
-            ./nix/hosts/y530/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.backupFileExtension = "hm-backup";
-              home-manager.extraSpecialArgs = { inherit inputs; };
-            }
-          ];
+          hostConfig = ./nix/hosts/y530/configuration.nix;
+          homeConfig = ./nix/hosts/y530/home.nix;
         };
       };
     };

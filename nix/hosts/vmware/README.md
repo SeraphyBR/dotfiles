@@ -26,7 +26,7 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`gnome-
 
 - **VMware FUSE mount (`vmblock-fuse`)**: [`configuration.nix`](configuration.nix) declares explicit `systemd.mounts` for `/run/initramfs`, `/run/wrappers`, and `/run/vmblock-fuse` (`type = "fuse3"`) so shared folders/drag-and-drop FUSE mounts stay functional across generations.
 - **`awesome-legacy` specialisation**: Disables GDM/GNOME (`lib.mkForce false`), sets Brazilian ABNT2 + US Intl XKB layout (`grp:shifts_toggle`), enables LightDM auto-login for `seraphybr`, and imports [`ricing/awesome-legacy/home.nix`](../../../ricing/awesome-legacy/home.nix).
-- **Home Manager**: Uses `home.stateVersion = "26.11"`, installs base CLI utilities (`git`, `ripgrep`, `fd`, `bat`, `eza`, `htop`, `jq`, `wget`, `curl`), enables Neovim as the default editor, and imports [`common-dotfiles.nix`](../../modules/home/common-dotfiles.nix).
+- **Home Manager**: Uses `home.stateVersion = "26.11"`, imports [`home/common.nix`](../../modules/home/common.nix), and defines VMware `rebuild`/`update` aliases.
 
 ---
 

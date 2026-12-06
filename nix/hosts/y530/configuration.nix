@@ -1,41 +1,27 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
-{ config, pkgs, options,... }:
+# Lenovo Legion Y530 host configuration.
+{ ... }:
 
 {
-  imports =
-    [
-      ./users.nix
-      ./hardware.nix
-      ./network.nix
-      ./boot.nix
-      ../../../ricing/awesome-legacy/system.nix
-      ./packages.nix
-      ./services.nix
-      ./home.nix
-      ./specialisations.nix
-    ];
+  imports = [
+    ../../modules/nixos/common.nix
+    ./users.nix
+    ./hardware.nix
+    ./network.nix
+    ./boot.nix
+    ./packages.nix
+    ./services.nix
+    ./specialisations.nix
+    ../../../ricing/awesome-legacy/system.nix
+  ];
 
-  # Select internationalisation properties.
-  i18n.defaultLocale = "pt_BR.UTF-8";
-  console = {
-      #font = "Lat2-Terminus16";
-      #keyMap = "br-abnt2";
-      useXkbConfig = true;
-    };
+  home-manager.users.root = {
+    home.stateVersion = "23.11";
+    xdg.enable = true;
+    manual.manpages.enable = false;
+    manual.html.enable = false;
+    manual.json.enable = false;
+  };
 
-  # Set your time zone.
-  time.timeZone = "America/Sao_Paulo";
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "20.03"; # Did you read the comment?
+  # Preserved from the initial NixOS installation on this laptop.
+  system.stateVersion = "20.03";
 }
-
-

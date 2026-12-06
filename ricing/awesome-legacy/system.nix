@@ -58,6 +58,10 @@
   security.pam.services.seraphybr.enableGnomeKeyring = true;
   services.gnome.gnome-keyring.enable = true;
 
+  virtualisation.libvirtd.enable = true;
+  users.users.seraphybr.extraGroups = [ "libvirtd" ];
+  programs.steam.enable = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 true;
+
   environment.pathsToLink = [ "/libexec" ];
   environment.systemPackages = with pkgs; [
     polkit_gnome

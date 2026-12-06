@@ -4,24 +4,14 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/nixos/common.nix
     ../../../ricing/gnome-default/system.nix
-  ];
-
-  fonts.packages = with pkgs; [
-    fira-code
-    nerd-fonts.fira-code
   ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
-
-  time.timeZone = "America/Sao_Paulo";
-  i18n.defaultLocale = "pt_BR.UTF-8";
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   services.xserver.xkb = {
     layout = "us";
@@ -29,16 +19,6 @@
   };
 
   services.printing.enable = true;
-
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
   services.tailscale.enable = true;
 
   users.users.seraphybr = {
@@ -47,9 +27,6 @@
     extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
   };
-
-  programs.neovim.enable = true;
-  programs.zsh.enable = true;
 
   virtualisation.vmware.guest.enable = true;
   virtualisation.vmware.guest.headless = false;
@@ -82,17 +59,9 @@
     }
   ];
 
-  nixpkgs.config.allowUnfree = true;
-
   environment.systemPackages = with pkgs; [
     fuse3
-    git
-    vim
-    wget
-    kitty.terminfo
   ];
-
-  services.openssh.enable = true;
 
   system.stateVersion = "26.11";
 

@@ -9,4 +9,4 @@ Standard GNOME Shell desktop profile used as the base desktop on the [`vmware`](
 
 ## Scope
 
-Qutebrowser and all Awesome Legacy dotfiles (`.zshrc`, `kitty.conf`, `nvim`, `ranger`, etc.) are excluded from this profile. Shared applications like Kitty (provided by [`common-dotfiles.nix`](../../nix/modules/home/common-dotfiles.nix)), Neovim, and Zsh remain available with default configs.
+Qutebrowser and all Awesome Legacy dotfiles (`.zshrc`, `kitty.conf`, `nvim`, `ranger`, etc.) are excluded from this profile. Shared applications like Kitty (provided by [`home/common.nix`](../../nix/modules/home/common.nix)), Neovim, and Zsh remain available with default configs.

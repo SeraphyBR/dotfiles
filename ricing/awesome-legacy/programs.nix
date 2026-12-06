@@ -1,16 +1,27 @@
-# Packages for the Awesome Legacy profile, enabled only when AwesomeWM is active.
+# Packages and desktop apps for the Awesome Legacy profile, enabled only when AwesomeWM is active.
 { lib, osConfig, pkgs, ... }:
 
 {
   config = lib.mkIf (osConfig.services.xserver.windowManager.awesome.enable) {
+    programs.vscode = {
+      enable = true;
+      package = pkgs.vscode-fhs;
+    };
+
     home.packages = with pkgs; [
       arandr
       betterlockscreen
       brightnessctl
+      caffeine-ng
+      calc
       cava
+      cmatrix
+      fbcat
       ffmpeg
       ffmpegthumbnailer
+      gcolor3
       glxinfo
+      gucharmap
       hacksaw
       hsetroot
       libnotify
@@ -25,9 +36,14 @@
       rofi
       scrot
       shotgun
+      simple-scan
+      snixembed
       sxiv
+      telegram-desktop
+      thunderbird
+      transmission_4-gtk
       udiskie
-      ueberzug
+      virt-manager
       wmctrl
       xautolock
       xclip
@@ -36,8 +52,10 @@
       xev
       xkill
       xrandr
-      youtube-dl
       zathura
+    ] ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
+      discord
+      insomnia
     ];
   };
 }
