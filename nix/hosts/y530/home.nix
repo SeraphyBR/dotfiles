@@ -35,7 +35,6 @@
       insomnia
       gcolor2
       gnome3.gucharmap
-      bitwarden
       libnotify
     ];
 

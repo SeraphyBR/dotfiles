@@ -28,7 +28,7 @@ Hardware details above match the saved Neofetch screenshot below and the [Lenovo
 - [`boot.nix`](boot.nix) — `linuxPackages_latest` kernel and GRUB 2 EFI bootloader with OS prober.
 - [`hardware.nix`](hardware.nix) — Intel microcode, Bluetooth, `xpadneo`, Steam hardware, `modesetting` Xorg driver, `zramSwap`, periodic `fstrim`, and Btrfs mount definitions.
 - [`nvidia.nix`](nvidia.nix) & [`specialisations.nix`](specialisations.nix) — `gamer-nvidia` specialisation enabling NVIDIA PRIME sync (`PCI:1:0:0` / `PCI:0:2:0`), `nvidia` Xorg driver, and composition pipeline tear prevention.
-- [`packages.nix`](packages.nix) & [`services.nix`](services.nix) — Host-wide developer toolchains (C/C++, Rust, Node.js), Docker, libvirtd, Steam, Wireshark, PipeWire, SSH, Bluetooth, and PostgreSQL.
+- [`packages.nix`](packages.nix) & [`services.nix`](services.nix) — Host-wide developer toolchains (C/C++, Rust, Node.js), Docker, libvirtd, Steam, Wireshark, PipeWire, SSH, and Bluetooth.
 - [`hardware/g810-led/profile`](hardware/g810-led/profile) — Preserved Logitech G810 RGB keyboard profile (reference asset; not yet applied by a NixOS module).
 
 ---

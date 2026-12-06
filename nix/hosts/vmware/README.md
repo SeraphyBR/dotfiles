@@ -8,16 +8,19 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`gnome-
 
 | Item | Value |
 | --- | --- |
+| VM name | `NixOS The Great` |
 | Architecture | `aarch64-linux` |
-| NixOS release | `26.11` (Zokor) |
+| CPU | 5 processor cores |
+| Memory | 6,144 MB (6 GiB) |
+| Virtual disk | 23.2 GB currently used (no snapshots) |
+| NixOS release | `26.11` (Zokor, Linux `6.18.66`) |
 | `system.stateVersion` | `26.11` |
 | Hostname | `nixos` |
-| Hypervisor | VMware (`virtualisation.vmware.guest.enable = true`) |
+| Hypervisor | VMware Fusion (`virtualisation.vmware.guest.enable = true`) |
 | Bootloader | `systemd-boot` (EFI) |
 | Filesystems | Btrfs (`/`, `/home`, `/nix`), FAT32 (`/boot`), separate swap device |
 | Default desktop | `gnome-default` (GNOME Shell + GDM) |
 | Specialisations | `awesome-legacy` (AwesomeWM + LightDM) |
-| Virtual hardware | TBD (vCPU / RAM / virtual disk size from VMware VM settings) |
 
 ## Host-specific notes
 
