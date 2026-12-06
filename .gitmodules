@@ -1,12 +1,9 @@
-[submodule ".config/awesome/external/net_widgets"]
-	path = .config/awesome/external/net_widgets
-	url = https://github.com/SeraphyBR/net_widgets.git
 [submodule "scripts/wallblur"]
-	path = scripts/wallblur
+	path = ricing/awesome-legacy/scripts/wallblur
 	url = https://github.com/SeraphyBR/wallblur/
-[submodule ".config/ranger/plugins/ranger_devicons"]
-	path = .config/ranger/plugins/ranger_devicons
+[submodule "home/.config/ranger/plugins/ranger_devicons"]
+	path = ricing/awesome-legacy/home/.config/ranger/plugins/ranger_devicons
 	url = https://github.com/alexanderjeurissen/ranger_devicons.git
-[submodule ".config/awesome/external/bling"]
-	path = .config/awesome/external/bling
+[submodule "home/.config/awesome/external/bling"]
+	path = ricing/awesome-legacy/home/.config/awesome/external/bling
 	url = https://github.com/SeraphyBR/bling.git
