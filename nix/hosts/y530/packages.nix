@@ -11,9 +11,7 @@
 
   # Security section
   security.apparmor.enable = true;
-  security.polkit.enable = true;
   security.sudo.enable = false;
-  security.pam.services.seraphybr.enableGnomeKeyring = true;
 
   programs.command-not-found.enable = true;
   programs.zsh.enable = true;
@@ -24,8 +22,6 @@
     enable = true;
     package = pkgs.wireshark;
   };
-
-  environment.pathsToLink = [ "/libexec" ];
 
   environment.sessionVariables.TERMINAL = [ "kitty" ];
   environment.sessionVariables.EDITOR = [ "nvim" ];
@@ -56,11 +52,5 @@
 
     #tools
     gparted jmtpfs
-
-    #others
-    polkit_gnome
-
-    # For pactl with pipewire
-    pulseaudio
   ];
 }

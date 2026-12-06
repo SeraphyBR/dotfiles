@@ -11,7 +11,6 @@
       ./hardware.nix
       ./network.nix
       ./boot.nix
-      ../../overlays/awesome-pinned.nix
       ../../../ricing/awesome-legacy/system.nix
       ./packages.nix
       ./services.nix

@@ -1,6 +1,8 @@
 { config, lib, pkgs, ... }:
 
 {
+  imports = [ ../../nix/overlays/awesome-pinned.nix ];
+
   services.libinput.enable = true;
 
   services.xserver = {
@@ -51,6 +53,16 @@
   services.displayManager.defaultSession = "none+awesome";
 
   fonts.packages = with pkgs; [ font-awesome_4 material-design-icons ];
+
+  security.polkit.enable = true;
+  security.pam.services.seraphybr.enableGnomeKeyring = true;
+  services.gnome.gnome-keyring.enable = true;
+
+  environment.pathsToLink = [ "/libexec" ];
+  environment.systemPackages = with pkgs; [
+    polkit_gnome
+    pulseaudio # pactl CLI for volume widgets and keybinds on PipeWire
+  ];
 
   services.redshift = {
     enable = true;

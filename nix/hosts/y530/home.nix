@@ -27,7 +27,6 @@
       thunderbird
       telegram-desktop
       discord
-      neovim
       simple-scan
       virt-manager
       geoclue2
@@ -35,7 +34,6 @@
       insomnia
       gcolor2
       gucharmap
-      libnotify
     ];
 
     programs = {
@@ -55,7 +53,6 @@
 
     xdg.enable = true;
     xdg.userDirs.enable = true;
-    home.keyboard = null;
 
     # Keep these defaults available across desktop profiles.
     home.sessionVariables = {

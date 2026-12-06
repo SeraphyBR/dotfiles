@@ -40,6 +40,9 @@
 
     qt = { enable = true; platformTheme.name = "gtk"; };
 
+    # Let NixOS manage XKB layouts.
+    home.keyboard = null;
+
     xsession = {
       enable = true;
       scriptPath = ".xsession-hm";

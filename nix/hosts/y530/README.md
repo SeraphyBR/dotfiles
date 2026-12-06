@@ -24,7 +24,7 @@ Hardware details above match the saved Neofetch screenshot below and the [Lenovo
 
 ## Configuration layout
 
-- [`configuration.nix`](configuration.nix) — Host entrypoint composing hardware, network, boot, services, packages, Home Manager, [`awesome-pinned.nix`](../../overlays/awesome-pinned.nix), [`ricing/awesome-legacy/system.nix`](../../../ricing/awesome-legacy/system.nix), and local specialisations.
+- [`configuration.nix`](configuration.nix) — Host entrypoint composing hardware, network, boot, services, packages, Home Manager, [`ricing/awesome-legacy/system.nix`](../../../ricing/awesome-legacy/system.nix), and local specialisations.
 - [`boot.nix`](boot.nix) — `linuxPackages_latest` kernel and GRUB 2 EFI bootloader with OS prober.
 - [`hardware.nix`](hardware.nix) — Intel microcode, Bluetooth, `xpadneo`, Steam hardware, `modesetting` Xorg driver, `zramSwap`, periodic `fstrim`, and Btrfs mount definitions.
 - [`nvidia.nix`](nvidia.nix) & [`specialisations.nix`](specialisations.nix) — `gamer-nvidia` specialisation enabling NVIDIA PRIME sync (`PCI:1:0:0` / `PCI:0:2:0`), `nvidia` Xorg driver, and composition pipeline tear prevention.

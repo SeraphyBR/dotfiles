@@ -4,7 +4,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../overlays/awesome-pinned.nix
     ../../../ricing/gnome-default/system.nix
   ];
 
