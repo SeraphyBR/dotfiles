@@ -1,0 +1,27 @@
+# Umbriel Wayland compositor configuration.
+# Built-in default keybinds are intentionally preserved (Mod = launcher,
+# Mod+Return = kitty, Mod+Q = close, Mod+O = overview, Mod+1..9 = workspaces).
+# Noctalia v5 is launched by the Home Manager systemd user service.
+
+[general]
+mod_key = "Super"
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 10
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_size = [1020, 900]

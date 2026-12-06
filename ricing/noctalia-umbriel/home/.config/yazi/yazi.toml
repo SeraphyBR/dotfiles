@@ -1,0 +1,49 @@
+# Yazi configuration mirroring the legacy Ranger workflow (1:3:4 Miller columns,
+# hidden toggle, scrolloff 8, size linemode, and native Kitty image previews).
+
+[mgr]
+ratio          = [1, 3, 4]
+sort_by        = "alphabetical"
+sort_sensitive = false
+sort_reverse   = false
+sort_dir_first = true
+linemode       = "size"
+show_hidden    = false
+show_symlink   = true
+scrolloff      = 8
+mouse_events   = ["click", "scroll"]
+title_format   = "Yazi: {cwd}"
+
+[preview]
+wrap            = "no"
+tab_size        = 2
+max_width       = 1000
+max_height      = 1000
+image_filter    = "triangle"
+image_quality   = 80
+
+[opener]
+edit = [
+  { run = '${EDITOR:-nvim} "$@"', block = true, desc = "Edit in terminal" },
+  { run = 'zeditor "$@"', orphan = true, desc = "Open in Zed" },
+]
+open = [
+  { run = 'xdg-open "$1"', desc = "Open with default app" },
+]
+image = [
+  { run = 'imv "$@"', orphan = true, desc = "View with imv" },
+]
+play = [
+  { run = 'mpv --force-window "$@"', orphan = true, desc = "Play with mpv" },
+]
+pdf = [
+  { run = 'zathura "$@"', orphan = true, desc = "Open with Zathura" },
+]
+
+[open]
+prepend_rules = [
+  { mime = "image/*", use = [ "image", "open" ] },
+  { mime = "video/*", use = [ "play", "open" ] },
+  { mime = "audio/*", use = [ "play", "open" ] },
+  { mime = "application/pdf", use = [ "pdf", "open" ] },
+]

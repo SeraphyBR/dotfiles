@@ -1,0 +1,28 @@
+# Ranger-compatible keybinds layered on top of Yazi's defaults.
+
+[mgr]
+prepend_keymap = [
+  # Toggle hidden files (Ranger: zh / Ctrl+h)
+  { on = [ "z", "h" ], run = "hidden toggle", desc = "Toggle hidden files" },
+  { on = [ "<C-h>" ],  run = "hidden toggle", desc = "Toggle hidden files" },
+
+  # Ranger yank path / directory / filename
+  { on = [ "y", "p" ], run = "copy path",     desc = "Copy full path" },
+  { on = [ "y", "d" ], run = "copy dirname",  desc = "Copy directory path" },
+  { on = [ "y", "n" ], run = "copy filename", desc = "Copy filename" },
+
+  # Ranger file operations
+  { on = [ "c", "w" ], run = "rename --cursor=before_ext", desc = "Rename file" },
+  { on = [ "d", "D" ], run = "remove",                     desc = "Trash selected files" },
+  { on = [ "d", "d" ], run = "yank --cut",                 desc = "Cut selected files" },
+  { on = [ "y", "y" ], run = "yank",                       desc = "Copy selected files" },
+  { on = [ "p", "p" ], run = "paste",                      desc = "Paste yanked files" },
+  { on = [ "S" ],      run = 'shell "$SHELL" --block',     desc = "Open shell in current directory" },
+
+  # Ranger quick jumps
+  { on = [ "g", "e" ], run = "cd /etc",   desc = "Go to /etc" },
+  { on = [ "g", "r" ], run = "cd /",      desc = "Go to /" },
+  { on = [ "g", "/" ], run = "cd /",      desc = "Go to /" },
+  { on = [ "g", "m" ], run = "cd /media", desc = "Go to /media" },
+  { on = [ "g", "M" ], run = "cd /mnt",   desc = "Go to /mnt" },
+]

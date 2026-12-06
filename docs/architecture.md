@@ -2,11 +2,11 @@
 
 ## Flake outputs
 
-[`flake.nix`](../flake.nix) pins `nixpkgs` (`nixos-26.11`), `home-manager` (`release-26.11`), enables Git submodules (`self.submodules = true`), and composes host hardware with desktop ricing profiles via `mkHost` (`defaultRicing` + `extraRicings` as clean NixOS specialisations with `inheritParentConfig = false`):
+[`flake.nix`](../flake.nix) pins `nixpkgs` (`nixos-26.11`), `home-manager` (`release-26.11`), and `luciole` (`noctalia-dev/luciole`), enables Git submodules (`self.submodules = true`), and composes host hardware with desktop ricing profiles via `mkHost` (`defaultRicing` + `extraRicings` as clean NixOS specialisations with `inheritParentConfig = false`):
 
 | Output | System | `defaultRicing` | `extraRicings` | Host specialisations |
 | --- | --- | --- | --- | --- |
-| `nixosConfigurations.vmware` | `aarch64-linux` | `gnome-default` | `awesome-legacy` | — |
+| `nixosConfigurations.vmware` | `aarch64-linux` | `noctalia-umbriel` | `gnome-default`, `awesome-legacy` | — |
 | `nixosConfigurations.y530` | `x86_64-linux` | `awesome-legacy` | — | `gamer-nvidia` |
 
 ## Directory boundaries

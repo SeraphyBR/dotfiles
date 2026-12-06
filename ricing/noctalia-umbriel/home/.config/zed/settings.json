@@ -1,0 +1,63 @@
+// Zed settings for the Noctalia + Umbriel (OceanBox) profile.
+// Seeded as a writable file at ~/.config/zed/settings.json so GUI changes persist.
+{
+  "ui_font_weight": 400.0,
+  "buffer_font_weight": 500.0,
+  "sticky_scroll": {
+    "enabled": false,
+  },
+  "vim": {
+    "toggle_relative_line_numbers": true,
+  },
+  "ui_font_family": "Fira Sans",
+  "vim_mode": true,
+  "terminal": {
+    "font_weight": 500.0,
+    "font_size": 14.0,
+    "font_family": "FiraCode Nerd Font",
+    "cursor_shape": "bar",
+    "blinking": "on",
+  },
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": true,
+  },
+  "base_keymap": "VSCode",
+  "status_bar": {
+    "experimental.show": true,
+  },
+  "tabs": {
+    "close_position": "left",
+  },
+  "multi_cursor_modifier": "alt",
+  "use_smartcase_search": true,
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 9999.0,
+  "gutter": {
+    "line_numbers": true,
+    "folds": true,
+  },
+  "minimap": {
+    "current_line_highlight": "all",
+    "display_in": "all_editors",
+    "show": "always",
+    "max_width_columns": 100,
+  },
+  "hover_popover_delay": 1,
+  "max_tabs": 12,
+  "use_system_path_prompts": true,
+  "buffer_font_family": "Fira Code",
+  "file_types": {
+    "toml": ["config"],
+    "css": ["*.rasi"],
+    "env": [".env.*"],
+  },
+  "colorize_brackets": true,
+  "semantic_tokens": "combined",
+  "preferred_line_length": 88,
+  "icon_theme": "Material Icon Theme",
+  "ui_font_size": 16,
+  "buffer_font_size": 14.0,
+  "theme": "OceanBox",
+  "lsp_document_colors": "inlay",
+}

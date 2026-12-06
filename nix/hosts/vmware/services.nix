@@ -13,6 +13,15 @@
   virtualisation.vmware.guest.enable = true;
   virtualisation.vmware.guest.headless = false;
 
+  # Enable KMS resolution updates for standalone Wayland compositors in VMware Fusion.
+  environment.etc."vmware-tools/tools.conf".text = ''
+    [resolutionKMS]
+    enable=true
+  '';
+
+  # Work around vmwgfx hardware cursor plane quirks in wlroots compositors and greeters.
+  environment.variables.WLR_NO_HARDWARE_CURSORS = "1";
+
   # Preserve VMware FUSE vmblock mount across desktop specialisations.
   systemd.mounts = lib.mkForce [
     {

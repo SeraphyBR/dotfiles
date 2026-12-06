@@ -17,6 +17,26 @@
         "url": "https://github.com/nix-community/home-manager/archive/refs/heads/release-26.11.tar.gz"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796582325,
+        "narHash": "sha256-JeEnUHPqUaLVmppO3c0//mUNSz5+M0oKi1cgXU/JqWQ=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "07b00135b994afc5010757ef77dd487d2078fa31",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796288735,
@@ -33,6 +53,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "luciole": "luciole",
         "nixpkgs": "nixpkgs"
       }
     }

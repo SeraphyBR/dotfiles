@@ -12,6 +12,11 @@
       url = "https://github.com/nix-community/home-manager/archive/refs/heads/release-26.11.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }:
@@ -20,6 +25,7 @@
       ricings = {
         gnome-default = ./ricing/gnome-default/system.nix;
         awesome-legacy = ./ricing/awesome-legacy/system.nix;
+        noctalia-umbriel = ./ricing/noctalia-umbriel/system.nix;
       };
 
       mkHost = { system, hostConfig, homeConfig, defaultRicing, extraRicings ? [ ] }:
@@ -62,8 +68,8 @@
           system = "aarch64-linux";
           hostConfig = ./nix/hosts/vmware/configuration.nix;
           homeConfig = ./nix/hosts/vmware/home.nix;
-          defaultRicing = "gnome-default";
-          extraRicings = [ "awesome-legacy" ];
+          defaultRicing = "noctalia-umbriel";
+          extraRicings = [ "gnome-default" "awesome-legacy" ];
         };
 
         y530 = mkHost {

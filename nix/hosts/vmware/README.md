@@ -2,7 +2,7 @@
 
 ![VMware logo](https://commons.wikimedia.org/wiki/Special:FilePath/Vmware.svg)
 
-NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`gnome-default`](../../../ricing/gnome-default/README.md) as the default boot desktop and exposes [`awesome-legacy`](../../../ricing/awesome-legacy/README.md) as a boot specialisation.
+NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`noctalia-umbriel`](../../../ricing/noctalia-umbriel/README.md) as the default boot desktop and exposes [`gnome-default`](../../../ricing/gnome-default/README.md) and [`awesome-legacy`](../../../ricing/awesome-legacy/README.md) as boot specialisations.
 
 ## Specifications
 
@@ -16,11 +16,12 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`gnome-
 | NixOS release | `26.11` (Zokor, Linux `6.18.66`) |
 | `system.stateVersion` | `26.11` |
 | Hostname | `nixos` |
-| Hypervisor | VMware Fusion (`virtualisation.vmware.guest.enable = true`) |
+| Hypervisor | VMware Fusion `26.0.1` (build `25689522`, Apple Silicon) (`virtualisation.vmware.guest.enable = true`, `open-vm-tools 13.1.0`) |
+| Virtual GPU | `vmwgfx` (`SVGA3D` v3, `3D`/`DX3`, `SM_5_1X`, 4,096 MB VRAM) — OpenGL `4.3` / OpenGL ES `3.1` / EGL `1.5` (GBM, Mesa `26.3.1`) |
 | Bootloader | `systemd-boot` (EFI) |
 | Filesystems | Btrfs (`/`, `/home`, `/nix`), FAT32 (`/boot`), separate swap device |
-| Default desktop | `gnome-default` (GNOME Shell + GDM) |
-| Specialisations | `awesome-legacy` (AwesomeWM via TTY + `startx`) |
+| Default desktop | `noctalia-umbriel` (Wayland: Noctalia v5 + Umbriel + Luciole + Noctalia Greeter) |
+| Specialisations | `gnome-default` (GNOME Shell + GDM), `awesome-legacy` (AwesomeWM via TTY + `startx`) |
 
 ## Configuration layout
 
@@ -28,9 +29,21 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`gnome-
 - [`boot.nix`](boot.nix) — EFI `systemd-boot` bootloader configuration.
 - [`hardware.nix`](hardware.nix) — Generated VMware hardware and Btrfs/FAT32/swap filesystem definitions.
 - [`network.nix`](network.nix) & [`users.nix`](users.nix) — Hostname (`nixos`) and `seraphybr` account groups.
-- [`packages.nix`](packages.nix) & [`services.nix`](services.nix) — `fuse3`, printing, Tailscale, VMware guest tools, and the `vmware-vmblock-fuse` `systemd.mounts` workaround.
+- [`packages.nix`](packages.nix) & [`services.nix`](services.nix) — `fuse3`, printing, Tailscale, VMware guest tools, `[resolutionKMS]` `tools.conf`, `WLR_NO_HARDWARE_CURSORS=1`, and the `vmware-vmblock-fuse` `systemd.mounts` workaround.
 - [`home.nix`](home.nix) — Uses `home.stateVersion = "26.11"`, imports [`home/common.nix`](../../modules/home/common.nix), and defines VMware `rebuild`/`update` aliases.
-- **`awesome-legacy` specialisation**: Composed in [`flake.nix`](../../../flake.nix) via `extraRicings = [ "awesome-legacy" ]` (`inheritParentConfig = false`), keeping `gnome-default` and `awesome-legacy` completely isolated without `mkForce` overrides.
+- **Extra ricing specialisations**: Composed in [`flake.nix`](../../../flake.nix) via `defaultRicing = "noctalia-umbriel"` and `extraRicings = [ "gnome-default" "awesome-legacy" ]` (`inheritParentConfig = false`), keeping all three profiles completely isolated without `mkForce` overrides.
+
+## Wayland compositor requirements
+
+Standalone Wayland compositors (`wlroots`/Umbriel, Niri, Hyprland) and OpenGL ES shells (such as Noctalia v5) require the following guest capabilities on VMware Fusion:
+
+- **3D acceleration (`SVGA3D`)**: Enable **Accelerate 3D graphics** in VMware Fusion display settings so `vmwgfx` exposes `/dev/dri/card0`, `/dev/dri/renderD128`, `SVGA version 3`, `3D`/`DX3`, and `SM_5_1X` (OpenGL ES 3.1 over GBM). Note that Mesa's `svga` driver reports `Accelerated: no` in `glxinfo -B` even when host-backed `SVGA3D` is active; confirm via `journalctl -b -k | grep vmwgfx` and `eglinfo -B`.
+- **Hardware cursor plane workaround**: `vmwgfx` cursor plane quirks on standalone compositors require software cursors:
+  - `wlroots` / Umbriel: `WLR_NO_HARDWARE_CURSORS=1`
+  - Niri: `debug { disable-cursor-plane }`
+  - Hyprland: `cursor:no_hardware_cursors = true`
+- **Dynamic window resize**: Unlike GNOME, standalone Wayland compositors need `/etc/vmware-tools/tools.conf` configured with `[resolutionKMS]` → `enable=true` (not created by `virtualisation.vmware.guest` by default).
+- **Clipboard sync**: Run `vmtoolsd -n vmusr` alongside `wl-clipboard` for host ↔ guest clipboard sharing in standalone Wayland sessions.
 
 ---
 
