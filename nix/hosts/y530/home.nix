@@ -6,7 +6,7 @@
     cantarell-fonts
     open-sans
     noto-fonts
-    noto-fonts-cjk
+    noto-fonts-cjk-sans
     corefonts
     nerd-fonts.fira-code
   ];
@@ -23,18 +23,18 @@
     home.stateVersion = "23.11";
     home.packages = with pkgs; [
       calc
-      gitAndTools.gh
+      gh
       thunderbird
-      tdesktop
+      telegram-desktop
       discord
       neovim
       simple-scan
       virt-manager
       geoclue2
-      transmission-gtk
+      transmission_4-gtk
       insomnia
       gcolor2
-      gnome3.gucharmap
+      gucharmap
       libnotify
     ];
 
@@ -46,8 +46,10 @@
       };
       git = {
         enable = true;
-        userName = "SeraphyBR";
-        userEmail = "luisjuniorbr@gmail.com";
+        settings.user = {
+          name = "SeraphyBR";
+          email = "luisjuniorbr@gmail.com";
+        };
       };
     };
 

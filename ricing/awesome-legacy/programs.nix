@@ -32,10 +32,10 @@
       xautolock
       xclip
       xdragon
-      xorg.xdpyinfo
-      xorg.xev
-      xorg.xkill
-      xorg.xrandr
+      xdpyinfo
+      xev
+      xkill
+      xrandr
       youtube-dl
       zathura
     ];

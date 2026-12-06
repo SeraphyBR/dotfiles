@@ -29,7 +29,7 @@
       };
     };
     displayManager.sessionCommands = ''
-      ${pkgs.xorg.xrdb}/bin/xrdb -merge $HOME/.Xresources
+      ${pkgs.xrdb}/bin/xrdb -merge $HOME/.Xresources
     '';
     updateDbusEnvironment = true;
     serverFlagsSection = ''

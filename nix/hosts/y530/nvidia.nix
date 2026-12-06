@@ -7,6 +7,7 @@
   boot.kernelParams = [ "nvidia-drm.modeset=1" ];
 
   hardware.nvidia.modesetting.enable = true;
+  hardware.nvidia.open = false;
   hardware.nvidia.prime = {
     #offload.enable = true;
     sync.enable = true;

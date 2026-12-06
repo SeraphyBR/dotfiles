@@ -38,7 +38,7 @@
       x11.enable = true;
     };
 
-    qt = { enable = true; platformTheme = "gtk"; };
+    qt = { enable = true; platformTheme.name = "gtk"; };
 
     xsession = {
       enable = true;
