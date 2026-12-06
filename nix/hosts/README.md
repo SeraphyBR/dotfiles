@@ -1,10 +1,12 @@
-# NixOS hosts
+# NixOS Hosts
 
-Each subdirectory under `nix/hosts/` describes one physical or virtual machine. The Flake exposes these as `nixosConfigurations.<name>`.
+Each directory under `nix/hosts/` defines one target machine exposed via `nixosConfigurations.<name>` in [`flake.nix`](../../flake.nix).
 
-Host directories own generated hardware configuration, filesystem identifiers, bootloader settings, machine services, network setup, host-wide packages, and `system.stateVersion`. These values are not shared between hosts. Their `configuration.nix` files compose those host facts with a ricing profile.
+Host directories own hardware definitions, filesystems, bootloader configuration, host services, networking, user accounts, and `system.stateVersion`. Desktop environments and profile dotfiles live separately under [`ricing/`](../../ricing/README.md).
 
-- [`vmware/`](vmware/README.md): aarch64 VMware guest; GNOME is the normal desktop and Awesome Legacy is an optional specialisation.
-- [`y530/`](y530/README.md): x86_64 Lenovo Legion; retains the host's hardware and `stateVersion`, with the gamer-NVIDIA variant defined locally.
+## Configured hosts
 
-Desktop behavior belongs under [`../../ricing/`](../../ricing/README.md), even when a host selects that profile by default.
+| Host | Output | Architecture | Default desktop | Specialisations |
+| --- | --- | --- | --- | --- |
+| [`vmware/`](vmware/README.md) | `nixosConfigurations.vmware` | `aarch64-linux` | `gnome-default` | `awesome-legacy` |
+| [`y530/`](y530/README.md) | `nixosConfigurations.y530` | `x86_64-linux` | `awesome-legacy` | `gamer-nvidia` |

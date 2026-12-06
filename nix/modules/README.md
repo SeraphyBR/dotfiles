@@ -1,7 +1,7 @@
-# Nix modules
+# Nix Modules
 
-This directory holds NixOS and Home Manager modules that are shared across hosts and profiles.
+Shared NixOS and Home Manager modules imported intentionally across multiple hosts or profiles.
 
-- [`home/common-dotfiles.nix`](home/common-dotfiles.nix) keeps Kitty installed as a shared terminal application. Its customized configuration lives in the Awesome Legacy profile.
+- [`home/common-dotfiles.nix`](home/common-dotfiles.nix) — Installs Kitty across desktop profiles without attaching Awesome Legacy's `kitty.conf`.
 
-Host-specific behavior stays in `../hosts/`; desktop settings and packages stay in `../../ricing/`. Move a setting here only when at least two current configurations intentionally share it.
+Host-specific configuration stays in [`nix/hosts/`](../hosts/README.md), and profile-specific desktop configuration lives in [`ricing/`](../../ricing/README.md).

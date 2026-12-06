@@ -1,13 +1,12 @@
 # GNOME Default
 
-GNOME is the normal desktop for the VMware host. Keeping it in the base host configuration provides a working graphical session and a recovery path while Awesome Legacy is tested as a NixOS specialisation.
+Standard GNOME Shell desktop profile used as the base desktop on the [`vmware`](../../nix/hosts/vmware/README.md) host.
 
-## Included
+## Modules
 
-- GNOME Shell and GDM, declared in [`system.nix`](system.nix).
-- Host level tools and the global Kitty terminal remain available.
-- Firefox is currently enabled by the VMware host configuration.
+- [`system.nix`](system.nix) — Enables GDM (`services.displayManager.gdm.enable`) and GNOME Shell (`services.desktopManager.gnome.enable`).
+- [`programs.nix`](programs.nix) — Enables `dconf` (`programs.dconf.enable`) and Firefox (`programs.firefox.enable`).
 
-Qutebrowser and the legacy Awesome dotfiles are kept out of this profile. Kitty remains installed for SSH and as an alternate terminal, while its customized `kitty.conf` belongs to Awesome Legacy.
+## Scope
 
-The base GNOME configuration is not a specialisation. NixOS specialisations add bootable variants to a base system; leaving GNOME in the base means the regular boot entry remains a usable desktop if the Awesome variant has a problem.
+Qutebrowser and all Awesome Legacy dotfiles (`.zshrc`, `kitty.conf`, `nvim`, `ranger`, etc.) are excluded from this profile. Shared applications like Kitty (provided by [`common-dotfiles.nix`](../../nix/modules/home/common-dotfiles.nix)), Neovim, and Zsh remain available with default configs.

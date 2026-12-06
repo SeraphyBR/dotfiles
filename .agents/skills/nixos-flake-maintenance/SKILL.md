@@ -5,7 +5,7 @@ description: Use when editing this repository's NixOS Flake hosts, Home Manager 
 
 # NixOS Flake maintenance for this repository
 
-Read the root README and `docs/ricing-architecture.html` first. Inspect the affected host and profile files before editing; the tree is being migrated and may change.
+Read the root README and `docs/architecture.md` first. Inspect the affected host and profile files before editing; the tree is being migrated and may change.
 
 ## Repository boundaries
 

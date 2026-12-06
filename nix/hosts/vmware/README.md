@@ -1,27 +1,30 @@
-# VMware NixOS host
+# VMware Guest (`vmware`)
 
 ![VMware logo](https://commons.wikimedia.org/wiki/Special:FilePath/Vmware.svg)
 
-This is the aarch64 NixOS guest. GNOME is the normal desktop; Awesome Legacy is an optional specialisation for recovering and testing the older setup.
+NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`gnome-default`](../../../ricing/gnome-default/README.md) as the default boot desktop and exposes [`awesome-legacy`](../../../ricing/awesome-legacy/README.md) as a boot specialisation.
 
-## Declared and observed details
+## Specifications
 
-| Item | Current record |
+| Item | Value |
 | --- | --- |
 | Architecture | `aarch64-linux` |
-| NixOS release | 26.11.937 (Zokor), recorded on 2026-12-06 |
-| System state version | `26.11` |
-| Hypervisor | VMware; guest tools enabled |
+| NixOS release | `26.11` (Zokor) |
+| `system.stateVersion` | `26.11` |
 | Hostname | `nixos` |
-| Boot | EFI with systemd-boot |
-| Filesystems | Btrfs for `/`, `/home`, `/nix`; EFI system partition at `/boot`; separate swap device |
-| Desktop | GNOME by default; Awesome Legacy specialisation |
-| vCPU / RAM / virtual disk size | Not declared in this repository; read the VMware VM settings before recording exact values |
+| Hypervisor | VMware (`virtualisation.vmware.guest.enable = true`) |
+| Bootloader | `systemd-boot` (EFI) |
+| Filesystems | Btrfs (`/`, `/home`, `/nix`), FAT32 (`/boot`), separate swap device |
+| Default desktop | `gnome-default` (GNOME Shell + GDM) |
+| Specialisations | `awesome-legacy` (AwesomeWM + LightDM) |
+| Virtual hardware | TBD (vCPU / RAM / virtual disk size from VMware VM settings) |
 
-The NixOS hardware file describes devices and filesystem identifiers, but VMware controls the assigned CPU and memory. Those limits cannot be inferred from the guest configuration.
+## Host-specific notes
 
-## Session evidence
+- **VMware FUSE mount (`vmblock-fuse`)**: [`configuration.nix`](configuration.nix) declares explicit `systemd.mounts` for `/run/initramfs`, `/run/wrappers`, and `/run/vmblock-fuse` (`type = "fuse3"`) so shared folders/drag-and-drop FUSE mounts stay functional across generations.
+- **`awesome-legacy` specialisation**: Disables GDM/GNOME (`lib.mkForce false`), sets Brazilian ABNT2 + US Intl XKB layout (`grp:shifts_toggle`), enables LightDM auto-login for `seraphybr`, and imports [`ricing/awesome-legacy/home.nix`](../../../ricing/awesome-legacy/home.nix).
+- **Home Manager**: Uses `home.stateVersion = "26.11"`, installs base CLI utilities (`git`, `ripgrep`, `fd`, `bat`, `eza`, `htop`, `jq`, `wget`, `curl`), enables Neovim as the default editor, and imports [`common-dotfiles.nix`](../../modules/home/common-dotfiles.nix).
 
-Session screenshots used during validation are kept outside this repository. They verify a session visually but do not report the VM's resource allocation.
+---
 
 VMware logo source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vmware.svg).

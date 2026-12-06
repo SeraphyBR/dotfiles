@@ -1,22 +1,29 @@
-# SeraphyBR dotfiles
+# SeraphyBR Dotfiles
 
-Personal dotfiles and NixOS configurations for multiple hosts.
+Multi-host NixOS flake and desktop dotfiles repository.
 
-## Ricing profiles
+## Structure
 
-- [Ricing profile index](ricing/README.md)
-- [Awesome Legacy](ricing/awesome-legacy/README.md): the existing X11 setup, preserved as a selectable profile while it is migrated to flakes.
-- [GNOME Default](ricing/gnome-default/README.md): the VMware host's current desktop profile.
+- [`ricing/`](ricing/README.md) — Desktop profiles, profile-scoped packages, dotfiles, scripts, and assets
+  - [`ricing/awesome-legacy/`](ricing/awesome-legacy/README.md) — Legacy X11 / AwesomeWM setup with custom dotfiles and scripts
+  - [`ricing/gnome-default/`](ricing/gnome-default/README.md) — GNOME Shell + GDM desktop profile
+- [`nix/hosts/`](nix/hosts/README.md) — Machine-specific NixOS configurations (`nixosConfigurations.<host>`)
+  - [`nix/hosts/vmware/`](nix/hosts/vmware/README.md) — `aarch64-linux` VMware guest (GNOME base + Awesome Legacy specialisation)
+  - [`nix/hosts/y530/`](nix/hosts/y530/README.md) — `x86_64-linux` Lenovo Legion Y530 (Awesome Legacy base + `gamer-nvidia` specialisation)
+- [`nix/modules/`](nix/modules/README.md) — Shared NixOS and Home Manager modules
+- [`nix/overlays/`](nix/overlays/README.md) — Nixpkgs overlays and pinned overrides
+- [`home/`](home/) — Shared user assets (wallpapers and Zed config)
+- [`docs/`](docs/README.md) — Architecture notes and documentation assets
 
-## NixOS hosts
+## Flake targets
 
-- [Host index](nix/hosts/README.md)
-- [VMware aarch64](nix/hosts/vmware/README.md) (`nixosConfigurations.vmware`)
-- [Y530 x86_64](nix/hosts/y530/README.md) (`nixosConfigurations.y530`)
+```sh
+# Validate configuration build without switching
+nixos-rebuild dry-build --flake .#vmware
+nixos-rebuild dry-build --flake .#y530
 
-## Nix internals
+# Apply locally on the target host
+sudo nixos-rebuild switch --flake .#<host>
+```
 
-- [Shared modules](nix/modules/README.md)
-- [Package overlays](nix/overlays/README.md)
-
-See [the architecture notes](docs/architecture.md) for the boundaries between hardware, profiles, and shared programs.
+See [Architecture](docs/architecture.md) for ownership boundaries and submodule rules.

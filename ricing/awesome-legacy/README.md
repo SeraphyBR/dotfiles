@@ -2,7 +2,7 @@
 
 ![Dotfiles](../../docs/assets/logo.png)
 
-Repository dedicated to my configuration files of my Desktop environment, with the purpose of backup and sharing.
+My legacy X11 / AwesomeWM desktop profile, preserved as a self-contained ricing configuration for backup, sharing, and multi-host reuse.
 
 -   [A post on my blog commenting on my dotfiles. (PT-BR) [Old Setup with Bspwm]](https://seraphybr.gitlab.io/DotFiles/)
 
@@ -24,12 +24,12 @@ Repository dedicated to my configuration files of my Desktop environment, with t
 
 ## Setup Description:
 
-The Nix modules for this profile are `system.nix`, `programs.nix`, and `home.nix`. The ordinary app settings and shell startup files are in the adjacent `home/` directory.
+The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`](programs.nix), and [`home.nix`](home.nix). Ordinary app configs, dotfiles, helper scripts, and assets live in [`home/`](home/), [`scripts/`](scripts/), and [`assets/`](assets/).
 
 | Type              | Program                                                                                                                           |
 | :---------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
 | Linux Distro      | [NixOS](https://nixos.org/Welcome)                                                                                                |
-| Window Manager    | [Awesome](https://awesomewm.org/)                                                                                   |
+| Window Manager    | [Awesome](https://awesomewm.org/)                                                                                                 |
 | Compositor        | [Picom](https://github.com/yshui/picom)                                                                                           |
 | Web Browser       | [qutebrowser](https://qutebrowser.org/)                                                                                           |
 | Program Launcher  | [Rofi](https://github.com/DaveDavenport/rofi)                                                                                     |

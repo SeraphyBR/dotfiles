@@ -1,33 +1,37 @@
-# Configuration architecture
+# Configuration Architecture
 
 ## Flake outputs
 
-The root `flake.nix` declares two NixOS systems:
+[`flake.nix`](../flake.nix) pins `nixpkgs` (`nixos-26.11`), `home-manager` (`release-26.11`), enables Git submodules (`self.submodules = true`), and exposes two NixOS hosts:
 
-| Output | System | Base/profile |
-| --- | --- | --- |
-| `nixosConfigurations.vmware` | `aarch64-linux` | GNOME base with an Awesome Legacy specialisation |
-| `nixosConfigurations.y530` | `x86_64-linux` | Awesome Legacy base with a host-specific `gamer-nvidia` specialisation |
+| Output | System | Base profile | Specialisations |
+| --- | --- | --- | --- |
+| `nixosConfigurations.vmware` | `aarch64-linux` | `gnome-default` | `awesome-legacy` |
+| `nixosConfigurations.y530` | `x86_64-linux` | `awesome-legacy` | `gamer-nvidia` |
 
-Both hosts use their own hardware modules and `system.stateVersion`. The Y530 configuration stays in the Flake even while the laptop is unavailable; its current hardware declarations are preserved and will need a local dry build and later a live check when the machine is accessible.
+## Directory boundaries
 
-## Ownership rules
+- [`nix/hosts/`](../nix/hosts/README.md) — Machine facts: hardware definitions (`hardware-configuration.nix` / `hardware.nix`), filesystems, bootloader, kernel/GPU drivers, host services, networking, users, host packages, and `system.stateVersion`. Hardware files and state versions are never shared across hosts.
+- [`ricing/`](../ricing/README.md) — Desktop profiles:
+  - `system.nix` — Display manager, window manager or desktop environment, XKB defaults, and system-level visual config.
+  - `programs.nix` — Profile-specific user applications.
+  - `home.nix` — Home Manager theming, dotfile links, and declarative script/wallpaper links.
+  - `home/`, `scripts/`, `assets/` — Non-Nix dotfiles, helper scripts, and profile artwork.
+- [`nix/modules/`](../nix/modules/README.md) — Modules intentionally shared across hosts or profiles (currently Home Manager only).
+- [`nix/overlays/`](../nix/overlays/README.md) — Nixpkgs overlays and pinned package derivations.
+- [`home/`](../home/) — Shared user assets outside individual ricing profiles (wallpapers and Zed config).
+- [`docs/`](README.md) — Markdown architecture docs and README image assets.
 
-- `nix/hosts/<host>/` owns machine hardware, generated device and filesystem data, bootloader, host services, and user settings specific to that host.
-- `ricing/<profile>/system.nix` owns the desktop session and profile-level system appearance. `programs.nix` owns its app packages. `home.nix` links profile dotfiles and configures user appearance.
-- `ricing/<profile>/home/` contains ordinary program configuration, not Nix expressions.
-- `nix/modules/` contains shared modules only when multiple current hosts or profiles use the same behavior intentionally.
-- `nix/overlays/` pins or modifies package derivations; package versions and forks should be reviewed alongside `flake.lock` and `.gitmodules`.
-- `docs/assets/` holds README imagery. Screenshots captured as runtime evidence stay outside the repository.
+## Package availability vs. dotfile ownership
 
-## Profile-specific dotfiles
+Global or shared package installation is kept separate from legacy dotfile ownership:
 
-The executables for Zsh, Neovim, and Kitty may be installed globally. Their customized files belong to Awesome Legacy: Zsh startup files, Powerlevel10k, Neovim, Kitty, and Ranger configurations are linked only when Awesome is enabled. Qutebrowser and its configuration are also exclusive to Awesome Legacy.
+- **Zsh** and **Neovim** are enabled at host level, and **Kitty** is installed globally via [`common-dotfiles.nix`](../nix/modules/home/common-dotfiles.nix).
+- Their customized configs (`.zshrc`, `.zshenv`, `.zlogin`, `.p10k.zsh`, `kitty.conf`, `nvim/`) belong exclusively to [`awesome-legacy`](../ricing/awesome-legacy/README.md), alongside `awesome`, `rofi`, `ranger`, `cava`, `mpd`, `ncmpcpp`, `zathura`, `qutebrowser`, and legacy scripts.
+- [`awesome-legacy/home.nix`](../ricing/awesome-legacy/home.nix) and [`awesome-legacy/programs.nix`](../ricing/awesome-legacy/programs.nix) gate these dotfiles and packages on `osConfig.services.xserver.windowManager.awesome.enable` so they do not leak into other desktop profiles.
 
-The profile also owns Cava, MPD, Ncmpcpp, Rofi, Zathura, and their configuration, plus legacy scripts and the GRUB splash artwork. The splash applies only on a host using GRUB; TTY colors remain part of the profile.
+## Flake evaluation and submodules
 
-Desktop variants that depend on host hardware stay in that host's `specialisations.nix`; the Y530 keeps only its gamer-NVIDIA variant. The old Y530 GNOME and Sway variants were removed from the active configuration.
-
-## Flake source and submodules
-
-Git-based Flakes evaluate files known to Git, so new files and moved paths must be staged before an evaluation can see them. The Flake enables submodules; moved submodules need matching paths in `.gitmodules` and valid local Git worktree metadata. Do not refresh package pins during unrelated organization changes.
+- Git-based flakes evaluate only files known to Git; stage new or moved files (`git add`) before running `nixos-rebuild`.
+- Because `flake.nix` sets `self.submodules = true`, external dependencies (`bling`, `ranger_devicons`, `wallblur`) must stay consistent across [`.gitmodules`](../.gitmodules), gitlinks, and local `.git/modules` metadata.
+- Update pins (`flake.lock`, `.gitmodules`, [`awesome-pinned.nix`](../nix/overlays/awesome-pinned.nix)) intentionally and separately from structural refactors.
