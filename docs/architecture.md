@@ -11,7 +11,7 @@
 
 ## Directory boundaries
 
-- [`nix/hosts/`](../nix/hosts/README.md) — Machine facts: hardware definitions (`hardware-configuration.nix` / `hardware.nix`), filesystems, bootloader, kernel/GPU drivers, host services, networking, users, host packages, and `system.stateVersion`. Hardware files and state versions are never shared across hosts.
+- [`nix/hosts/`](../nix/hosts/README.md) — Machine facts: hardware definitions (`hardware.nix`), filesystems, bootloader, kernel/GPU drivers, host services, networking, users, host packages, and `system.stateVersion`. Hardware files and state versions are never shared across hosts.
 - [`ricing/`](../ricing/README.md) — Desktop profiles:
   - `system.nix` — Display manager, window manager or desktop environment, XKB defaults, and system-level visual config.
   - `programs.nix` — Profile-specific user applications.

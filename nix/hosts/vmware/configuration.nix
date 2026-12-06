@@ -3,7 +3,7 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
+    ./hardware.nix
     ../../modules/nixos/common.nix
     ../../../ricing/gnome-default/system.nix
   ];
