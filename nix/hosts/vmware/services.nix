@@ -1,0 +1,43 @@
+# Host-specific services and VMware guest integration.
+{ config, lib, pkgs, ... }:
+
+{
+  services.xserver.xkb = {
+    layout = lib.mkDefault "us";
+    variant = lib.mkDefault "";
+  };
+
+  services.printing.enable = true;
+  services.tailscale.enable = true;
+
+  virtualisation.vmware.guest.enable = true;
+  virtualisation.vmware.guest.headless = false;
+
+  # Preserve VMware FUSE vmblock mount across desktop specialisations.
+  systemd.mounts = lib.mkForce [
+    {
+      what = "tmpfs";
+      where = "/run/initramfs";
+      type = "tmpfs";
+      options = "mode=0700";
+    }
+    {
+      what = "tmpfs";
+      where = "/run/wrappers";
+      type = "tmpfs";
+      options = "nodev,mode=755,size=${config.security.wrapperDirSize}";
+    }
+    {
+      description = "VMware vmblock fuse mount";
+      documentation = [
+        "https://github.com/vmware/open-vm-tools/blob/master/vmblock-fuse/design.txt"
+      ];
+      unitConfig.ConditionVirtualization = "vmware";
+      what = "${pkgs.open-vm-tools}/bin/vmware-vmblock-fuse";
+      where = "/run/vmblock-fuse";
+      type = "fuse3";
+      options = "subtype=vmware-vmblock,default_permissions,allow_other";
+      wantedBy = [ "multi-user.target" ];
+    }
+  ];
+}

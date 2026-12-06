@@ -2,18 +2,18 @@
 
 ## Flake outputs
 
-[`flake.nix`](../flake.nix) pins `nixpkgs` (`nixos-26.11`), `home-manager` (`release-26.11`), enables Git submodules (`self.submodules = true`), and exposes two NixOS hosts:
+[`flake.nix`](../flake.nix) pins `nixpkgs` (`nixos-26.11`), `home-manager` (`release-26.11`), enables Git submodules (`self.submodules = true`), and composes host hardware with desktop ricing profiles via `mkHost` (`defaultRicing` + `extraRicings` as clean NixOS specialisations with `inheritParentConfig = false`):
 
-| Output | System | Base profile | Specialisations |
-| --- | --- | --- | --- |
-| `nixosConfigurations.vmware` | `aarch64-linux` | `gnome-default` | `awesome-legacy` |
-| `nixosConfigurations.y530` | `x86_64-linux` | `awesome-legacy` | `gamer-nvidia` |
+| Output | System | `defaultRicing` | `extraRicings` | Host specialisations |
+| --- | --- | --- | --- | --- |
+| `nixosConfigurations.vmware` | `aarch64-linux` | `gnome-default` | `awesome-legacy` | — |
+| `nixosConfigurations.y530` | `x86_64-linux` | `awesome-legacy` | — | `gamer-nvidia` |
 
 ## Directory boundaries
 
-- [`nix/hosts/`](../nix/hosts/README.md) — Machine facts: hardware definitions (`hardware.nix`), filesystems, bootloader, kernel/GPU drivers, host services, networking, users, host packages, and `system.stateVersion`. Hardware files and state versions are never shared across hosts.
-- [`ricing/`](../ricing/README.md) — Desktop profiles:
-  - `system.nix` — Display manager, window manager or desktop environment, XKB defaults, and system-level visual config.
+- [`nix/hosts/`](../nix/hosts/README.md) — Machine facts: hardware definitions (`hardware.nix`), filesystems, bootloader, kernel/GPU drivers, host services, networking, users, host packages, and `system.stateVersion`. Hosts do not import desktop ricings directly; [`flake.nix`](../flake.nix) composes them. Hardware files and state versions are never shared across hosts.
+- [`ricing/`](../ricing/README.md) — Self-contained desktop profiles:
+  - `system.nix` — Profile entrypoint: display manager or `startx`, window manager or desktop environment, overlays, XKB defaults, system-level visual config, and automatic Home Manager profile import (`./home.nix`).
   - `programs.nix` — Profile-specific user applications.
   - `home.nix` — Home Manager theming, dotfile links, and declarative script/wallpaper links.
   - `home/`, `scripts/`, `assets/` — Non-Nix dotfiles, helper scripts, and profile artwork.

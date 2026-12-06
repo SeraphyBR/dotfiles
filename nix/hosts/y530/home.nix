@@ -2,10 +2,7 @@
 { ... }:
 
 {
-  imports = [
-    ../../modules/home/common.nix
-    ../../../ricing/awesome-legacy/home.nix
-  ];
+  imports = [ ../../modules/home/common.nix ];
 
   home.stateVersion = "23.11";
 }

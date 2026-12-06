@@ -20,13 +20,17 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`gnome-
 | Bootloader | `systemd-boot` (EFI) |
 | Filesystems | Btrfs (`/`, `/home`, `/nix`), FAT32 (`/boot`), separate swap device |
 | Default desktop | `gnome-default` (GNOME Shell + GDM) |
-| Specialisations | `awesome-legacy` (AwesomeWM + LightDM) |
+| Specialisations | `awesome-legacy` (AwesomeWM via TTY + `startx`) |
 
-## Host-specific notes
+## Configuration layout
 
-- **VMware FUSE mount (`vmblock-fuse`)**: [`configuration.nix`](configuration.nix) declares explicit `systemd.mounts` for `/run/initramfs`, `/run/wrappers`, and `/run/vmblock-fuse` (`type = "fuse3"`) so shared folders/drag-and-drop FUSE mounts stay functional across generations.
-- **`awesome-legacy` specialisation**: Disables GDM/GNOME (`lib.mkForce false`), sets Brazilian ABNT2 + US Intl XKB layout (`grp:shifts_toggle`), enables LightDM auto-login for `seraphybr`, and imports [`ricing/awesome-legacy/home.nix`](../../../ricing/awesome-legacy/home.nix).
-- **Home Manager**: Uses `home.stateVersion = "26.11"`, imports [`home/common.nix`](../../modules/home/common.nix), and defines VMware `rebuild`/`update` aliases.
+- [`configuration.nix`](configuration.nix) — Host entrypoint composing [`nixos/common.nix`](../../modules/nixos/common.nix) with the local host modules (desktop ricing is selected in [`flake.nix`](../../../flake.nix)).
+- [`boot.nix`](boot.nix) — EFI `systemd-boot` bootloader configuration.
+- [`hardware.nix`](hardware.nix) — Generated VMware hardware and Btrfs/FAT32/swap filesystem definitions.
+- [`network.nix`](network.nix) & [`users.nix`](users.nix) — Hostname (`nixos`) and `seraphybr` account groups.
+- [`packages.nix`](packages.nix) & [`services.nix`](services.nix) — `fuse3`, printing, Tailscale, VMware guest tools, and the `vmware-vmblock-fuse` `systemd.mounts` workaround.
+- [`home.nix`](home.nix) — Uses `home.stateVersion = "26.11"`, imports [`home/common.nix`](../../modules/home/common.nix), and defines VMware `rebuild`/`update` aliases.
+- **`awesome-legacy` specialisation**: Composed in [`flake.nix`](../../../flake.nix) via `extraRicings = [ "awesome-legacy" ]` (`inheritParentConfig = false`), keeping `gnome-default` and `awesome-legacy` completely isolated without `mkForce` overrides.
 
 ---
 

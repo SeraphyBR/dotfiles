@@ -16,12 +16,16 @@
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }:
     let
-      mkHost = { system, hostConfig, homeConfig }:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = { inherit inputs; };
+      # Available desktop ricing profiles, independent of host hardware.
+      ricings = {
+        gnome-default = ./ricing/gnome-default/system.nix;
+        awesome-legacy = ./ricing/awesome-legacy/system.nix;
+      };
 
-          modules = [
+      mkHost = { system, hostConfig, homeConfig, defaultRicing, extraRicings ? [ ] }:
+        let
+          baseModules = [
+            { nixpkgs.hostPlatform = system; }
             hostConfig
             home-manager.nixosModules.home-manager
             {
@@ -32,6 +36,24 @@
               home-manager.users.seraphybr = import homeConfig;
             }
           ];
+        in
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+
+          modules = baseModules ++ [
+            ricings.${defaultRicing}
+            {
+              # Build each extra ricing cleanly against the base host without
+              # inheriting the default ricing (no mkForce overrides needed).
+              specialisation = builtins.listToAttrs (map (name: {
+                inherit name;
+                value = {
+                  inheritParentConfig = false;
+                  configuration.imports = baseModules ++ [ ricings.${name} ];
+                };
+              }) extraRicings);
+            }
+          ];
         };
     in
     {
@@ -40,12 +62,16 @@
           system = "aarch64-linux";
           hostConfig = ./nix/hosts/vmware/configuration.nix;
           homeConfig = ./nix/hosts/vmware/home.nix;
+          defaultRicing = "gnome-default";
+          extraRicings = [ "awesome-legacy" ];
         };
 
         y530 = mkHost {
           system = "x86_64-linux";
           hostConfig = ./nix/hosts/y530/configuration.nix;
           homeConfig = ./nix/hosts/y530/home.nix;
+          defaultRicing = "awesome-legacy";
+          extraRicings = [ ];
         };
       };
     };

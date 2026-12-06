@@ -2,7 +2,7 @@
 
 Each directory under `nix/hosts/` defines one target machine exposed via `nixosConfigurations.<name>` in [`flake.nix`](../../flake.nix).
 
-Host directories own hardware definitions, filesystems, bootloader configuration, host services, networking, user accounts, and `system.stateVersion`. Desktop environments and profile dotfiles live separately under [`ricing/`](../../ricing/README.md).
+Host directories own hardware definitions, filesystems, bootloader configuration, host services, networking, user accounts, and `system.stateVersion`. Desktop environments and profile dotfiles live separately under [`ricing/`](../../ricing/README.md) and are selected per host in [`flake.nix`](../../flake.nix) (`defaultRicing` and `extraRicings`).
 
 ## Configured hosts
 
