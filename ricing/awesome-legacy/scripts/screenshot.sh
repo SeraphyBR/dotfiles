@@ -1,16 +1,16 @@
 #!/bin/sh
 # Shotgun - https://github.com/neXromancers/shotgun
-# Hacksaw - https://github.com/neXromancers/hacksaw
+# Slop - https://github.com/naelstrof/slop
 
 tmp="/tmp/$(date +%F_%T).png"
 filename="$HOME/Imagens/Screenshots/$(date +%F_%T).png"
 
 bw="5"
-bc="#5aae5f"
+bc="0.35,0.68,0.37,1"
 
 sleep 1
 if [ "$1" = "-s" ]; then
-    shotgun -g "$(hacksaw -n -s "$bw" -c "$bc")" "$tmp"
+    shotgun -g "$(slop -b "$bw" -c "$bc")" "$tmp"
 else
     shotgun "$tmp"
 fi

@@ -40,13 +40,13 @@ The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`
 | Image Viewer      | [Sxiv](https://github.com/muennich/sxiv) / [Kitty](https://sw.kovidgoyal.net/kitty/index.html) (native image preview in Ranger)   |
 | PDF Viewer        | [zathura](https://github.com/pwmt/zathura)                                                                                        |
 | Wallpaper Setter  | [hsetroot](https://github.com/himdel/hsetroot)                                                                                    |
-| Screenshot tool   | [Shotgun](https://github.com/neXromancers/shotgun) + [Hacksaw](https://github.com/neXromancers/hacksaw)                           |
+| Screenshot tool   | [Shotgun](https://github.com/neXromancers/shotgun) + [Slop](https://github.com/naelstrof/slop)                                    |
 | Terminal Emulator | [Kitty](https://sw.kovidgoyal.net/kitty/index.html)                                                                               |
 | Shell             | Zsh ([Oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh) with [PowerLevel10k](https://github.com/romkatv/powerlevel10k) theme) |
 | Text Editor       | [Neovim](https://neovim.io/) / [VScode](https://code.visualstudio.com/)                                                           |
 | Lock Screen       | [Betterlockscreen](https://github.com/pavanjadhaw/betterlockscreen) (i3lock-color script)                                         |
 | Automounter       | [Udiskie](https://github.com/coldfix/udiskie)                                                                                     |
-| GTK theme         | [Vimix-dark-laptop-beryl](https://github.com/vinceliuice/vimix-gtk-themes)                                                        |
+| GTK theme         | [vimix-dark-compact-beryl](https://github.com/vinceliuice/vimix-gtk-themes)                                                       |
 | Cursor theme      | [Bibata Oil](https://github.com/ful1e5/Bibata_Cursor)                                                                             |
 | Icon theme        | [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/)                                                          |
 

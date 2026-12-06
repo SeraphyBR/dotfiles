@@ -8,7 +8,10 @@
   programs.home-manager.enable = true;
 
   xdg.enable = true;
-  xdg.userDirs.enable = true;
+  xdg.userDirs = {
+    enable = true;
+    setSessionVariables = false;
+  };
 
   home.sessionVariables = {
     TERMINAL = "kitty";
@@ -47,9 +50,7 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    withPython3 = false;
+    withRuby = false;
   };
-
-  manual.manpages.enable = false;
-  manual.html.enable = false;
-  manual.json.enable = false;
 }

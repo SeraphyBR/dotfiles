@@ -16,7 +16,6 @@
   environment.systemPackages = with pkgs; [
     gparted
     iw
-    jmtpfs
     lm_sensors
     pciutils
   ];

@@ -1,7 +1,12 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports = [ ../../nix/overlays/awesome-pinned.nix ];
+  imports = [
+    ../../nix/overlays/awesome-pinned.nix
+    ../../nix/overlays/vimix-gtk-themes.nix
+  ];
+
+  home-manager.users.seraphybr.imports = [ ./home.nix ];
 
   services.libinput.enable = true;
 
@@ -13,23 +18,7 @@
       options = "grp:shifts_toggle";
     };
     desktopManager.xterm.enable = false;
-    displayManager.lightdm = {
-      enable = true;
-      background = ./assets/grub-splash.jpg;
-      greeters.gtk = {
-        enable = true;
-        theme = {
-          package = pkgs.vimix-gtk-themes;
-          name = "vimix-dark-laptop-beryl";
-        };
-        cursorTheme = {
-          package = pkgs.bibata-cursors;
-          name = "Bibata_Oil";
-          size = 24;
-        };
-        indicators = [ "~clock" "~spacer" "~session" "~language" "~a11y" "~power" ];
-      };
-    };
+    displayManager.startx.enable = true;
     displayManager.sessionCommands = ''
       ${pkgs.xrdb}/bin/xrdb -merge $HOME/.Xresources
     '';
@@ -49,8 +38,6 @@
       ];
     };
   };
-
-  services.displayManager.defaultSession = "none+awesome";
 
   fonts.packages = with pkgs; [ font-awesome_4 material-design-icons ];
 

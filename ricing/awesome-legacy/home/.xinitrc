@@ -2,6 +2,8 @@
 
 # Make sure this is before the 'exec' command or it won't be sourced.
 [ -f ~/.xprofile ] && . "$HOME"/.xprofile
+[ -f ~/.xsession-hm ] && . "$HOME"/.xsession-hm
+[ -f ~/.Xresources ] && command -v xrdb >/dev/null 2>&1 && xrdb -merge "$HOME"/.Xresources
 
 if test -z "$DBUS_SESSION_BUS_ADDRESS"; then
     eval $(dbus-launch --exit-with-session --sh-syntax)
@@ -18,7 +20,7 @@ gnome-keyring-daemon -r
 export SSH_AUTH_SOCK
 
 # If using nvidia as main graphics card
-xrandr --setprovideroutputsource 1 0
+xrandr --setprovideroutputsource 1 0 2>/dev/null || true
 xrandr --auto
 
-#exec  awesome
+exec awesome

@@ -24,13 +24,19 @@
 
   services.openssh.enable = true;
 
-  programs.neovim.enable = true;
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+  };
   programs.zsh.enable = true;
 
   fonts.packages = with pkgs; [
     cantarell-fonts
     corefonts
     fira-code
+    fira-sans
     nerd-fonts.fira-code
     noto-fonts
     noto-fonts-cjk-sans
@@ -46,7 +52,6 @@
     psmisc
     unrar
     unzip
-    vim
     wget
   ];
 }

@@ -16,15 +16,15 @@
       calc
       cava
       cmatrix
+      dragon-drop
       fbcat
       ffmpeg
       ffmpegthumbnailer
       gcolor3
-      glxinfo
       gucharmap
-      hacksaw
       hsetroot
       libnotify
+      mesa-demos
       mpd
       mpc
       mpv
@@ -37,6 +37,7 @@
       scrot
       shotgun
       simple-scan
+      slop
       snixembed
       sxiv
       telegram-desktop
@@ -47,7 +48,6 @@
       wmctrl
       xautolock
       xclip
-      xdragon
       xdpyinfo
       xev
       xkill

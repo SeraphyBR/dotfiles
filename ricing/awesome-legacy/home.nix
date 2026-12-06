@@ -1,5 +1,5 @@
 # Home Manager configuration for the Awesome Legacy profile.
-{ lib, osConfig, pkgs, ... }:
+{ config, lib, osConfig, pkgs, ... }:
 
 {
   imports = [ ./programs.nix ];
@@ -20,25 +20,27 @@
       opacityRules = [ "92:class_g = 'Code'" ];
       backend = "glx";
       vSync = false;
-      shadowExclude = [ "name = 'hacksaw'" ];
+      shadowExclude = [ "class_g = 'slop'" ];
     };
 
     gtk = {
       enable = true;
       font = { package = pkgs.cantarell-fonts; name = "Cantarell 11"; };
-      theme = { package = pkgs.vimix-gtk-themes; name = "vimix-dark-laptop-beryl"; };
+      theme = { package = pkgs.vimix-gtk-themes; name = "vimix-dark-compact-beryl"; };
       iconTheme = { package = pkgs.papirus-icon-theme; name = "Papirus-Dark"; };
       gtk3.extraConfig.gtk-decoration-layout = "appmenu:";
+      gtk4.theme = config.gtk.theme;
     };
 
     home.pointerCursor = {
+      enable = true;
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Classic";
       size = 24;
       x11.enable = true;
     };
 
-    qt = { enable = true; platformTheme.name = "gtk"; };
+    qt = { enable = true; platformTheme.name = "gtk3"; };
 
     # Let NixOS manage XKB layouts.
     home.keyboard = null;
