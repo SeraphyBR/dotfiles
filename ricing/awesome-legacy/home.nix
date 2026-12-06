@@ -51,7 +51,7 @@
     xsession = {
       enable = true;
       scriptPath = ".xsession-hm";
-      windowManager.command = "";
+      windowManager.command = "awesome";
     };
 
     xdg.configFile."awesome".source = ./home/.config/awesome;
