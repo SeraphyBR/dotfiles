@@ -1,37 +1,49 @@
 ---
 name: nixos-flake-maintenance
-description: Use when editing this repository's NixOS Flake hosts, Home Manager modules, or desktop/ricing profiles.
+description: Step-by-step procedures for adding hosts, adding desktop ricing profiles, updating overlays/submodules, and validating this NixOS Flake repository.
 ---
 
-# NixOS Flake maintenance for this repository
+# NixOS Flake Maintenance Playbook
 
-Read the root README and `docs/architecture.md` first. Inspect the affected host and profile files before editing; the tree is being migrated and may change.
+Follow the repository invariants in `AGENTS.md` and `docs/architecture.md`.
 
-## Repository boundaries
+## Adding a new ricing profile (e.g. Noctalia / Hyprland)
 
-- Keep machine facts under `nix/hosts/<host>/`: generated hardware, filesystems, bootloader, host services, architecture, and that machine's `system.stateVersion`.
-- Keep desktop behavior under `ricing/<profile>/`: desktop session, profile packages, Home Manager dotfiles, and profile assets.
-- Keep shared packages and settings shared only when they are intentionally used across desktop profiles.
-- Never share `hardware.nix`, filesystem UUIDs, or `system.stateVersion` between hosts.
-- VMware uses GNOME as the normal desktop and Awesome Legacy as a selectable NixOS specialisation. Keep GNOME available as the known graphical recovery path while testing Awesome.
-- The Y530 is a separate x86_64 host with its own hardware modules and `stateVersion = "20.03"`. Its Neofetch screenshot is the recorded source for its CPU, RAM, and GPU; do not substitute a generic Y530 SKU.
+1. Create `ricing/<profile>/` with:
+   - `system.nix` — profile entrypoint: display manager or session launcher, compositor/WM, profile overlays, system packages/services, and `home-manager.users.seraphybr.imports = [ ./home.nix ];`.
+   - `programs.nix` — profile-specific Home Manager packages (guard x86-only apps with `lib.optionals pkgs.stdenv.hostPlatform.isx86_64`).
+   - `home.nix` — imports `./programs.nix`, links raw configs from `./home/` and scripts from `./scripts/` via `xdg.configFile` / `xdg.dataFile`.
+   - `README.md` — concise summary of the profile modules and stack.
+2. Register `<profile> = ./ricing/<profile>/system.nix;` in `ricings` inside `flake.nix`.
+3. Attach it to a host in `flake.nix` via `extraRicings` first (so the host keeps its working `defaultRicing` for recovery; `mkHost` builds each extra ricing with `inheritParentConfig = false`, requiring no `lib.mkForce` overrides).
+4. Add a link to the new profile in `ricing/README.md` and the root `README.md`.
 
-## Dotfile ownership
+## Adding a new host
 
-- Package availability and dotfile ownership are separate decisions. Zsh, Neovim, and Kitty can be installed globally while their current custom configuration belongs to Awesome Legacy.
-- Keep the legacy Zsh files, Kitty configuration, Awesome, Rofi, Qutebrowser, Cava, MPD, Ncmpcpp, Neovim, Ranger, and Zathura configuration in `ricing/awesome-legacy/home/`.
-- Do not link the Awesome profile's Qutebrowser or other legacy configuration into GNOME. The Awesome Home Manager module checks whether Awesome is enabled; preserve that condition for hosts with other desktop specialisations.
-- Preserve ordinary wallpapers and user data according to the current architecture document; do not duplicate a source file to serve multiple profiles.
+1. Create `nix/hosts/<host>/` following the standard 8-file layout:
+   `configuration.nix`, `boot.nix`, `hardware.nix`, `network.nix`, `packages.nix`, `services.nix`, `users.nix`, `home.nix`, plus `README.md`.
+2. In `configuration.nix`, import `../../modules/nixos/common.nix` and the local host modules; set only that machine's `system.stateVersion`. Do not import any `ricing/` profile here.
+3. In `home.nix`, import `../../modules/home/common.nix`, set `home.stateVersion`, and add host-specific shell aliases (`rebuild`, `update`).
+4. Register the host in `flake.nix` using `mkHost { system; hostConfig; homeConfig; defaultRicing; extraRicings; }`.
+5. Update `nix/hosts/README.md` and `docs/architecture.md`.
 
-## Flakes and pinned sources
+## Maintaining overlays and submodules
 
-- Treat `flake.lock`, the Awesome overlay, and `.gitmodules` as versioned inputs. Inspect the current pin and fork before changing them; do not refresh pins as part of unrelated file moves.
-- Git-based flakes only include files known to Git. Before evaluating a new file or moved path through the flake, ensure the paths and submodule changes are staged/tracked. Do not commit or push unless asked.
-- Preserve external Awesome forks and submodules. After moving a submodule, verify `.gitmodules`, the gitlink path, and its worktree metadata together.
-- Never place passwords, tokens, private keys, or unencrypted secrets in the flake or repository.
+- Inspect `flake.lock`, `nix/overlays/awesome-pinned.nix`, `nix/overlays/vimix-gtk-themes.nix`, and `.gitmodules` together before updating revisions.
+- Keep user forks intact (`SeraphyBR/bling`, `SeraphyBR/wallblur`). After moving a submodule, verify `.gitmodules`, `git submodule status`, and `.git/modules`.
+- When restoring a package dropped from `nixpkgs` (like `vimix-gtk-themes`), add a self-contained overlay under `nix/overlays/` and import it from the consuming ricing's `system.nix`.
 
-## Live systems and validation
+## Read-only validation via VM (`ssh nixos`)
 
-- Repository edits do not authorize applying them to a running NixOS host. Do not rebuild, switch desktop sessions, kill processes, reboot, or format disks unless the user explicitly requests that action for the active task.
-- Do not run tests or builds unless the user asks to test/verify. When requested, prefer evaluation or `dry-build` before activation and report what the command actually established.
-- Keep documentation consistent with the checked-in host/profile configuration. Label facts from old screenshots as historical, and identify hardware values that are not confirmed.
+When validation is requested (or after structural/package changes):
+
+1. **Fast package availability check** (checks attributes across `aarch64-linux` and `x86_64-linux` in ~10s):
+   Run `nix eval --impure --json` over `ssh nixos` using `builtins.hasAttr` + `builtins.tryEval` + `lib.meta.availableOn` against the locked `nixpkgs` store path.
+2. **Full flake evaluation check** (read-only, no build or activation):
+   Stream a lightweight tarball (excluding `.git`, `docs/assets`, `home/wallpapers/*`, `wallblur/*`) to `/tmp` on `nixos`, create empty placeholder dirs for excluded asset folders, and evaluate:
+   - `nixosConfigurations.vmware.config.system.build.toplevel.drvPath`
+   - `nixosConfigurations.vmware.config.specialisation.awesome-legacy.configuration.system.build.toplevel.drvPath`
+   - `nixosConfigurations.y530.config.system.build.toplevel.drvPath`
+   - `nixosConfigurations.y530.config.specialisation.gamer-nvidia.configuration.system.build.toplevel.drvPath`
+   Always delete temporary files in `/tmp` on both macOS and `nixos` afterwards.
+3. Verify all relative Markdown links across `README.md`, `docs/`, `nix/`, `ricing/`, and `.agents/` resolve to existing paths.
