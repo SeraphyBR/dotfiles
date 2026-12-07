@@ -2,7 +2,7 @@
 
 ## Flake outputs
 
-[`flake.nix`](../flake.nix) pins `nixpkgs` (`nixos-26.11`), `home-manager` (`release-26.11`), and `luciole` (`noctalia-dev/luciole`), enables Git submodules (`self.submodules = true`), and composes host hardware with desktop ricing profiles via `mkHost` (`defaultRicing` + `extraRicings` as clean NixOS specialisations with `inheritParentConfig = false`):
+[`flake.nix`](../flake.nix) pins `nixpkgs` (`nixos-26.11`), `home-manager` (`release-26.11`), `luciole` (`noctalia-dev/luciole`), and `llm-agents` (`numtide/llm-agents.nix`, intentionally without `follows` so packages hit `cache.numtide.com`), enables Git submodules (`self.submodules = true`), and composes host hardware with desktop ricing profiles via `mkHost` (`defaultRicing` + `extraRicings` as clean NixOS specialisations with `inheritParentConfig = false`):
 
 | Output | System | `defaultRicing` | `extraRicings` | Host specialisations |
 | --- | --- | --- | --- | --- |

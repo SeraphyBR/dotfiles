@@ -5,7 +5,8 @@ Shared NixOS and Home Manager modules imported across hosts.
 ## NixOS modules (`nixos/`)
 
 - [`nixos/common.nix`](nixos/common.nix) — Shared system defaults: flakes, `allowUnfree`, locale/timezone, NetworkManager, PipeWire, OpenSSH, Zsh, Neovim, shared fonts, global CLI tools (including `fastfetch`), and dev toolchains.
-- [`nixos/dev.nix`](nixos/dev.nix) — Global development toolchains (C/C++, Rust, Node.js, Java) imported by `nixos/common.nix`.
+- [`nixos/dev.nix`](nixos/dev.nix) — Global development toolchains (C/C++, Rust, Nix `nil`/`nixfmt`, Node.js, Java) imported by `nixos/common.nix`.
+- [`nixos/ai-tools.nix`](nixos/ai-tools.nix) — Opt-in AI coding agents (`antigravity-cli`, `t3code`, `t3code-desktop`) via `numtide/llm-agents.nix` with isolated Numtide binary cache (`cache.numtide.com`) and `programs.nix-ld`.
 
 ## Home Manager modules (`home/`)
 

@@ -26,6 +26,7 @@ The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`
 | Terminal Emulator | [Kitty](https://sw.kovidgoyal.net/kitty/)                                                                        |
 | Shell             | [Zsh](https://www.zsh.org/) + [Starship](https://starship.rs/)                                                   |
 | Text Editor       | [Zed](https://zed.dev/) (`OceanBox` theme) / [Neovim](https://neovim.io/)                                        |
+| AI Agents         | [T3 Code](https://github.com/pingdotgg/t3code) (`t3code` + `t3code-desktop`) + [Antigravity CLI (`agy`)](https://antigravity.google/) via [`ai-tools.nix`](../../nix/modules/nixos/ai-tools.nix) |
 | System Monitor    | [btop](https://github.com/aristocratos/btop)                                                                     |
 | Fonts             | [Fira Sans](https://github.com/mozilla/Fira) (UI) / [Fira Code](https://github.com/tonsky/FiraCode) + Nerd Font  |
 | GTK Theme         | [adw-gtk3-dark](https://github.com/lassekongo83/adw-gtk3)                                                        |

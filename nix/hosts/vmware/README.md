@@ -43,7 +43,7 @@ Standalone Wayland compositors (`wlroots`/Umbriel, Niri, Hyprland) and OpenGL ES
   - `wlroots` / Umbriel: `WLR_NO_HARDWARE_CURSORS=1`
   - Niri: `debug { disable-cursor-plane }`
   - Hyprland: `cursor:no_hardware_cursors = true`
-- **Dynamic window resize**: Unlike GNOME, standalone Wayland compositors need `/etc/vmware-tools/tools.conf` configured with `[resolutionKMS]` → `enable=true` (not created by `virtualisation.vmware.guest` by default).
+- **Dynamic window resize**: Standalone Wayland compositors need `/etc/vmware-tools/tools.conf` configured with `[resolutionKMS]` → `enable=true` plus the `vmware-wayland-autoresize` user service in [`services.nix`](services.nix), which listens to DRM hotplug events (`udevadm monitor -s drm`) and applies `wlr-randr --output Virtual-1 --preferred`.
 - **Clipboard sync**: Run `vmtoolsd -n vmusr` alongside `wl-clipboard` for host ↔ guest clipboard sharing in standalone Wayland sessions.
 
 ---

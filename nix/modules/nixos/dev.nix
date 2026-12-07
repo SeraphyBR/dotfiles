@@ -24,6 +24,10 @@
     rust-analyzer
     rustup
 
+    # Nix
+    nil
+    nixfmt
+
     # Node.js
     nodejs
     yarn

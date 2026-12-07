@@ -2,7 +2,10 @@
 { inputs, lib, pkgs, ... }:
 
 {
-  imports = [ inputs.luciole.nixosModules.default ];
+  imports = [
+    inputs.luciole.nixosModules.default
+    ../../nix/modules/nixos/ai-tools.nix
+  ];
 
   home-manager.users.seraphybr.imports = [ ./home.nix ];
 

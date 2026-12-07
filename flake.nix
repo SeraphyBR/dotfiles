@@ -17,6 +17,12 @@
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Kept intentionally without `follows = "nixpkgs"` so packages stay aligned
+    # with Numtide's tested unstable pin and hit https://cache.numtide.com.
+    llm-agents = {
+      url = "https://github.com/numtide/llm-agents.nix/archive/refs/heads/main.tar.gz";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }:
