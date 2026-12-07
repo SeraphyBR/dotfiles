@@ -1,7 +1,5 @@
 # Awesome Legacy
 
-![Dotfiles](../../docs/assets/logo.png)
-
 My legacy X11 / AwesomeWM desktop profile, preserved as a self-contained ricing configuration for backup, sharing, and multi-host reuse.
 
 -   [A post on my blog commenting on my dotfiles. (PT-BR) [Old Setup with Bspwm]](https://seraphybr.gitlab.io/DotFiles/)

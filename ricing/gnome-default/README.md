@@ -1,12 +1,26 @@
 # GNOME Default
 
-Standard GNOME Shell desktop profile used as the base desktop on the [`vmware`](../../nix/hosts/vmware/README.md) host.
+Standard GNOME Shell desktop profile kept as a clean recovery specialisation on [`vmware`](../../nix/hosts/vmware/README.md).
 
-## Modules
+## Screenshots:
 
-- [`system.nix`](system.nix) — Enables GDM (`services.displayManager.gdm.enable`) and GNOME Shell (`services.desktopManager.gnome.enable`).
-- [`programs.nix`](programs.nix) — Enables `dconf` (`programs.dconf.enable`) and Firefox (`programs.firefox.enable`).
+![GNOME Shell](https://commons.wikimedia.org/wiki/Special:FilePath/GNOME_Shell.png)
 
-## Scope
+## Setup Description:
 
-Qutebrowser and all Awesome Legacy dotfiles (`.zshrc`, `kitty.conf`, `nvim`, `ranger`, etc.) are excluded from this profile. Shared applications like Kitty (provided by [`home/common.nix`](../../nix/modules/home/common.nix)), Neovim, and Zsh remain available with default configs.
+The Nix modules for this profile are [`system.nix`](system.nix) and [`programs.nix`](programs.nix). Legacy AwesomeWM and Noctalia dotfiles are excluded from this profile; shared CLI tools and terminals from [`nix/modules/home/common.nix`](../../nix/modules/home/common.nix) remain available with their defaults.
+
+| Type                | Program                                                              |
+| :------------------ | :------------------------------------------------------------------- |
+| Linux Distro        | [NixOS](https://nixos.org/)                                          |
+| Display Manager     | [GDM](https://gitlab.gnome.org/GNOME/gdm)                            |
+| Desktop Environment | [GNOME Shell](https://www.gnome.org/)                                |
+| Web Browser         | [Firefox](https://www.mozilla.org/firefox/)                          |
+| Terminal Emulator   | [Kitty](https://sw.kovidgoyal.net/kitty/) / GNOME Console            |
+| Shell               | [Zsh](https://www.zsh.org/)                                          |
+| Text Editor         | [Neovim](https://neovim.io/)                                         |
+| Settings Backend    | [dconf](https://wiki.gnome.org/Projects/dconf)                       |
+
+---
+
+GNOME Shell screenshot source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GNOME_Shell.png).
