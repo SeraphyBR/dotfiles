@@ -1,65 +1,14 @@
---- a/types/wlr_linux_dmabuf_v1.c
-+++ b/types/wlr_linux_dmabuf_v1.c
-@@ -1,8 +1,11 @@
- #include <assert.h>
+diff -ruN a/backend/drm/fb.c b/backend/drm/fb.c
+--- a/backend/drm/fb.c	1969-12-31 21:00:01
++++ b/backend/drm/fb.c	2026-12-06 21:42:17
+@@ -1,4 +1,7 @@
  #include <drm_fourcc.h>
 +#include <errno.h>
- #include <fcntl.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <sys/mman.h>
- #include <unistd.h>
-+#include <vmwgfx_drm.h>
- #include <wlr/backend.h>
- #include <wlr/config.h>
-@@ -205,6 +208,26 @@
- 	wlr_buffer_drop(&buffer->base);
- }
- 
-+static int close_buffer_handle_vmwgfx(int fd, uint32_t handle) {
-+	if (drmCloseBufferHandle(fd, handle) == 0) {
-+		return 0;
-+	}
-+	int saved_errno = errno;
-+	drmVersionPtr version = drmGetVersion(fd);
-+	bool is_vmwgfx = version != NULL && version->name != NULL &&
-+		version->name_len == 6 && memcmp(version->name, "vmwgfx", 6) == 0;
-+	if (version != NULL) {
-+		drmFreeVersion(version);
-+	}
-+	if (is_vmwgfx) {
-+		struct drm_vmw_surface_arg arg = { .sid = (int32_t)handle };
-+		if (drmCommandWrite(fd, DRM_VMW_UNREF_SURFACE, &arg, sizeof(arg)) == 0) {
-+			return 0;
-+		}
-+	}
-+	errno = saved_errno;
-+	return -1;
-+}
-+
- static bool check_import_dmabuf(struct wlr_dmabuf_attributes *attribs, void *data) {
- 	struct wlr_linux_dmabuf_v1 *linux_dmabuf = data;
- 
-@@ -219,7 +242,7 @@
- 			wlr_log_errno(WLR_ERROR, "Failed to import DMA-BUF FD for plane %d", i);
- 			return false;
- 		}
--		if (drmCloseBufferHandle(linux_dmabuf->main_device_fd, handle) != 0) {
-+		if (close_buffer_handle_vmwgfx(linux_dmabuf->main_device_fd, handle) != 0) {
- 			wlr_log_errno(WLR_ERROR, "Failed to close buffer handle for plane %d", i);
- 			return false;
- 		}
---- a/backend/drm/fb.c
-+++ b/backend/drm/fb.c
-@@ -1,5 +1,8 @@
- #include <drm_fourcc.h>
-+#include <errno.h>
- #include <stdlib.h>
 +#include <string.h>
 +#include <vmwgfx_drm.h>
+ #include <stdlib.h>
  #include <wlr/render/drm_format_set.h>
  #include <wlr/types/wlr_buffer.h>
- #include <wlr/util/addon.h>
 @@ -10,6 +13,27 @@
  #include "backend/drm/fb.h"
  #include "render/pixel_format.h"
@@ -97,17 +46,17 @@
  			wlr_log_errno(WLR_ERROR, "drmCloseBufferHandle failed");
  		}
  	}
---- a/backend/drm/legacy.c
-+++ b/backend/drm/legacy.c
-@@ -1,5 +1,8 @@
+diff -ruN a/backend/drm/legacy.c b/backend/drm/legacy.c
+--- a/backend/drm/legacy.c	1969-12-31 21:00:01
++++ b/backend/drm/legacy.c	2026-12-06 21:42:17
+@@ -1,4 +1,7 @@
  #include <assert.h>
 +#include <errno.h>
- #include <stdlib.h>
 +#include <string.h>
 +#include <vmwgfx_drm.h>
+ #include <stdlib.h>
  #include <wlr/util/log.h>
  #include <xf86drm.h>
- #include <xf86drmMode.h>
 @@ -10,6 +13,27 @@
  #include "render/color.h"
  #include "types/wlr_output.h"
@@ -145,3 +94,52 @@
  			wlr_log_errno(WLR_ERROR, "drmCloseBufferHandle failed");
  		}
  		if (ret != 0) {
+diff -ruN a/types/wlr_linux_dmabuf_v1.c b/types/wlr_linux_dmabuf_v1.c
+--- a/types/wlr_linux_dmabuf_v1.c	1969-12-31 21:00:01
++++ b/types/wlr_linux_dmabuf_v1.c	2026-12-06 21:42:17
+@@ -1,5 +1,8 @@
+ #include <assert.h>
+ #include <drm_fourcc.h>
++#include <errno.h>
++#include <string.h>
++#include <vmwgfx_drm.h>
+ #include <fcntl.h>
+ #include <stdlib.h>
+ #include <sys/mman.h>
+@@ -205,6 +208,27 @@
+ 	wlr_buffer_drop(&buffer->base);
+ }
+ 
++static int close_buffer_handle_vmwgfx(int fd, uint32_t handle) {
++	if (drmCloseBufferHandle(fd, handle) == 0) {
++		return 0;
++	}
++	int saved_errno = errno;
++	drmVersionPtr version = drmGetVersion(fd);
++	bool is_vmwgfx = version != NULL && version->name != NULL &&
++		version->name_len == 6 && memcmp(version->name, "vmwgfx", 6) == 0;
++	if (version != NULL) {
++		drmFreeVersion(version);
++	}
++	if (is_vmwgfx) {
++		struct drm_vmw_surface_arg arg = { .sid = (int32_t)handle };
++		if (drmCommandWrite(fd, DRM_VMW_UNREF_SURFACE, &arg, sizeof(arg)) == 0) {
++			return 0;
++		}
++	}
++	errno = saved_errno;
++	return -1;
++}
++
+ static bool check_import_dmabuf(struct wlr_dmabuf_attributes *attribs, void *data) {
+ 	struct wlr_linux_dmabuf_v1 *linux_dmabuf = data;
+ 
+@@ -219,7 +243,7 @@
+ 			wlr_log_errno(WLR_ERROR, "Failed to import DMA-BUF FD for plane %d", i);
+ 			return false;
+ 		}
+-		if (drmCloseBufferHandle(linux_dmabuf->main_device_fd, handle) != 0) {
++		if (close_buffer_handle_vmwgfx(linux_dmabuf->main_device_fd, handle) != 0) {
+ 			wlr_log_errno(WLR_ERROR, "Failed to close buffer handle for plane %d", i);
+ 			return false;
+ 		}
