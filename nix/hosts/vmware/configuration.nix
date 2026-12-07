@@ -4,6 +4,8 @@
 {
   imports = [
     ../../modules/nixos/common.nix
+    # Fix vmwgfx SVGA3D DMA-BUF handle cleanup in wlroots_0_20 (see overlay comments).
+    ../../overlays/wlroots-vmwgfx.nix
     ./users.nix
     ./hardware.nix
     ./network.nix

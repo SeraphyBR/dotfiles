@@ -38,6 +38,7 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`noctal
 Standalone Wayland compositors (`wlroots`/Umbriel, Niri, Hyprland) and OpenGL ES shells (such as Noctalia v5) require the following guest capabilities on VMware Fusion:
 
 - **3D acceleration (`SVGA3D`)**: Enable **Accelerate 3D graphics** in VMware Fusion display settings so `vmwgfx` exposes `/dev/dri/card0`, `/dev/dri/renderD128`, `SVGA version 3`, `3D`/`DX3`, and `SM_5_1X` (OpenGL ES 3.1 over GBM). Note that Mesa's `svga` driver reports `Accelerated: no` in `glxinfo -B` even when host-backed `SVGA3D` is active; confirm via `journalctl -b -k | grep vmwgfx` and `eglinfo -B`.
+- **`wlroots_0_20` DMA-BUF handle workaround**: `vmwgfx` imports surface-backed DMA-BUFs as TTM handles rather than GEM handles, causing `drmCloseBufferHandle` to fail with `EINVAL` and crash GPU-accelerated Wayland clients (`protocol error 7`). [`configuration.nix`](configuration.nix) imports [`wlroots-vmwgfx.nix`](../../overlays/wlroots-vmwgfx.nix) to fall back to `DRM_VMW_UNREF_SURFACE` (see [hyprwm/aquamarine#360](https://github.com/hyprwm/aquamarine/issues/360) and [AUR `wlroots0.20-vmwgfx`](https://aur.archlinux.org/packages/wlroots0.20-vmwgfx)).
 - **Hardware cursor plane workaround**: `vmwgfx` cursor plane quirks on standalone compositors require software cursors:
   - `wlroots` / Umbriel: `WLR_NO_HARDWARE_CURSORS=1`
   - Niri: `debug { disable-cursor-plane }`
