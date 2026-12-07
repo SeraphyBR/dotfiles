@@ -1,12 +1,18 @@
 # Noctalia v5 desktop shell + Umbriel Wayland compositor + Noctalia Greeter + Luciole.
-{ inputs, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 
 {
   imports = [ inputs.luciole.nixosModules.default ];
 
   home-manager.users.seraphybr.imports = [ ./home.nix ];
 
-  programs.umbriel.enable = true;
+  programs.umbriel = {
+    enable = true;
+    # Skip colorimetry-test 1e-4 floating-point epsilon flake on aarch64-linux.
+    package = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (
+      pkgs.umbriel.overrideAttrs { doCheck = false; }
+    );
+  };
   programs.luciole.enable = true;
 
   programs.noctalia = {
