@@ -27,7 +27,9 @@
   # Ensure vmwgfx DRM nodes exist before vmtoolsd initializes resolutionKMS.
   systemd.services.vmware.after = [ "systemd-udev-settle.service" ];
 
-  # Apply VMware Fusion's updated preferred mode on DRM hotplug in wlroots sessions.
+  # Apply VMware Fusion's updated kernel DRM mode on hotplug in wlroots sessions.
+  # vmwgfx updates /sys/class/drm/card0-Virtual-1/modes line 1 via resolutionKMS,
+  # while wlroots keeps its initial preferred mode cached unless --custom-mode is applied.
   systemd.user.services.vmware-wayland-autoresize = {
     description = "Sync Wayland output mode on VMware Fusion window resize";
     wantedBy = [ "graphical-session.target" ];
@@ -37,10 +39,23 @@
     serviceConfig = {
       ExecStart = pkgs.writeShellScript "vmware-wayland-autoresize" ''
         [ -n "''${WAYLAND_DISPLAY:-}" ] || exit 0
-        ${pkgs.systemd}/bin/udevadm monitor --udev -s drm | while IFS= read -r line; do
+        last_mode=""
+        sync_mode() {
+          mode="$(${pkgs.coreutils}/bin/head -n1 /sys/class/drm/card0-Virtual-1/modes 2>/dev/null || true)"
+          if [ -n "$mode" ] && [ "$mode" != "$last_mode" ]; then
+            if ${pkgs.wlr-randr}/bin/wlr-randr --output Virtual-1 --custom-mode "$mode" 2>/dev/null; then
+              last_mode="$mode"
+            fi
+          fi
+        }
+        sync_mode
+        exec 3< <(${pkgs.systemd}/bin/udevadm monitor --udev -s drm)
+        while IFS= read -r -u 3 line; do
           case "$line" in
             *"change"*"/drm/card"*)
-              ${pkgs.wlr-randr}/bin/wlr-randr --output Virtual-1 --preferred 2>/dev/null || true
+              # Trailing 0.4s debounce: drain bursts of resize events before applying once.
+              while IFS= read -r -t 0.4 -u 3 _; do :; done
+              sync_mode
               ;;
           esac
         done

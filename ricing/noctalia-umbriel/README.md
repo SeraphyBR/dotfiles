@@ -35,5 +35,5 @@ The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`
 
 ### Notes
 
-- **Editable GUI settings**: Noctalia v5 writes runtime GUI changes to `~/.local/state/noctalia/settings.toml` (overriding `~/.config/noctalia/config.toml`), and Zed seeds a writable `~/.config/zed/settings.json` (`OceanBox`) on first activation while keeping [`home/.config/zed/themes/`](../../home/.config/zed/themes/) linked.
+- **Editable GUI settings**: Noctalia v5 writes runtime GUI changes to `~/.local/state/noctalia/settings.toml` (overriding `~/.config/noctalia/config.toml`), while Zed (`OceanBox`) and T3 Code (`pt-BR`, `Fira Sans`/`Fira Code`, `OceanBox`) seed writable settings files on first activation and keep shared custom themes linked from [`home/.config/zed/themes/`](../../home/.config/zed/themes/) and [`home/.t3/themes/`](../../home/.t3/themes/).
 - **Umbriel keybinds**: [`home/.config/umbriel/config.toml`](home/.config/umbriel/config.toml) preserves Umbriel's built-in defaults (`Mod` launcher, `Mod+Return` Kitty, `Mod+Q` close, `Mod+O` overview, `Mod+1..9` workspaces).

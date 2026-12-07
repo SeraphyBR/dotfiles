@@ -64,6 +64,10 @@
     xdg.configFile."zed/themes".source = ../../home/.config/zed/themes;
     xdg.dataFile."wallpapers".source = ../../home/wallpapers;
 
+    # Link shared custom T3 Code themes (ForestBox & OceanBox).
+    home.file.".t3/userdata/themes/forestbox.json".source = ../../home/.t3/themes/forestbox.json;
+    home.file.".t3/userdata/themes/oceanbox.json".source = ../../home/.t3/themes/oceanbox.json;
+
     # Seed a writable Zed settings.json (defaulting to OceanBox) so changes made in
     # Zed's GUI persist without read-only Nix store symlink errors.
     home.activation.seedZedSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -72,6 +76,19 @@
         rm -f "$HOME/.config/zed/settings.json"
         install -m 644 ${./home/.config/zed/settings.json} "$HOME/.config/zed/settings.json"
       fi
+    '';
+
+    # Seed writable T3 Code UI & app settings (pt-BR, Fira Sans/Code, OceanBox)
+    # when absent so changes made in T3 Code's GUI persist cleanly.
+    home.activation.seedT3CodeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p "$HOME/.t3/userdata"
+      for f in client-settings.json settings.json; do
+        target="$HOME/.t3/userdata/$f"
+        if [ -L "$target" ] || [ ! -e "$target" ]; then
+          rm -f "$target"
+          install -m 600 "${./home/.t3/userdata}/$f" "$target"
+        fi
+      done
     '';
   };
 }

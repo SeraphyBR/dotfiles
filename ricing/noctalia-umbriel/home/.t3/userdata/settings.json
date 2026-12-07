@@ -1,0 +1,75 @@
+{
+  "favorites": [
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-pro-orchestrator-neon"
+    }
+  ],
+  "enablePreviewTunnel": false,
+  "defaultModelSelection": {
+    "instanceId": "codex",
+    "model": "gpt-6-luna",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
+    ]
+  },
+  "fallbackModelSelection": {
+    "instanceId": "antigravity",
+    "model": "gemini-4-hydrogen"
+  },
+  "defaultRuntimeMode": "auto",
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
+  "sidebarAutoSettleAfterDays": 30,
+  "idleCompaction": "onReturn",
+  "autoResumeLimitedThreads": true,
+  "promptSuggestionsEnabled": true,
+  "sidebarAutoSettleKeepPullRequests": true,
+  "defaultTheme": "oceanbox",
+  "defaultAppearance": "dark",
+  "providerInstances": {
+    "codex": {
+      "driver": "codex",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "setupMode": "managed"
+      }
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": false
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "opencode": {
+      "driver": "opencode",
+      "displayName": "OpenCode",
+      "enabled": false
+    }
+  }
+}

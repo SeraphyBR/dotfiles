@@ -26,6 +26,7 @@
 
     # Nix
     nil
+    nixd
     nixfmt
 
     # Node.js
