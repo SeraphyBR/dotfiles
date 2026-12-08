@@ -39,9 +39,21 @@
 
   programs.git = {
     enable = true;
-    settings.user = {
-      name = "SeraphyBR";
-      email = "luisjuniorbr@gmail.com";
+    settings = {
+      user = {
+        name = "SeraphyBR";
+        email = "luisjuniorbr@gmail.com";
+      };
+      credential = {
+        "https://github.com".helper = [
+          ""
+          "!${pkgs.gh}/bin/gh auth git-credential"
+        ];
+        "https://gist.github.com".helper = [
+          ""
+          "!${pkgs.gh}/bin/gh auth git-credential"
+        ];
+      };
     };
   };
 }
