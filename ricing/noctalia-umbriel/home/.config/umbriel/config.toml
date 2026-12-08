@@ -11,8 +11,11 @@ prefer_no_csd = true
 border_width = 2
 corner_radius = 10
 
+# Backdrop blur is disabled because vmwgfx rejects umbrielfx offscreen effect
+# framebuffers (fx_framebuffer.c:171 / gbm_bo_create), spamming errors every frame
+# with no visible blur. Re-enable on bare-metal GPUs if desired.
 [appearance.blur]
-enabled = true
+enabled = false
 optimized = true
 passes = 2
 radius = 3

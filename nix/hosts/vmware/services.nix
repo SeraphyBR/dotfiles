@@ -10,6 +10,44 @@
   services.printing.enable = true;
   services.tailscale.enable = true;
 
+  # Virtualized HDA audio in VMware Fusion cannot sustain PipeWire's default low-latency
+  # quantums, causing spa.audioconvert "out of buffers" loops and periodic video stalls.
+  # References:
+  # - https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Troubleshooting
+  # - https://wiki.nixos.org/wiki/PipeWire
+  services.pipewire = {
+    extraConfig.pipewire."98-vmware-clock" = {
+      "context.properties" = {
+        "default.clock.quantum" = 1024;
+        "default.clock.min-quantum" = 1024;
+        "default.clock.max-quantum" = 8192;
+        "default.clock.quantum-limit" = 8192;
+      };
+    };
+
+    extraConfig.pipewire-pulse."98-vmware-pulse" = {
+      "pulse.properties" = {
+        "pulse.min.quantum" = "1024/48000";
+      };
+    };
+
+    wireplumber.extraConfig."99-vmware-alsa" = {
+      "monitor.alsa.rules" = [
+        {
+          matches = [
+            { "node.name" = "~alsa_output.*"; }
+            { "node.name" = "~alsa_input.*"; }
+          ];
+          actions.update-props = {
+            "api.alsa.period-size" = 1024;
+            "api.alsa.headroom" = 8192;
+            "session.suspend-timeout-seconds" = 0;
+          };
+        }
+      ];
+    };
+  };
+
   virtualisation.vmware.guest.enable = true;
   virtualisation.vmware.guest.headless = false;
 

@@ -11,7 +11,7 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`noctal
 | VM name | `NixOS The Great` |
 | Architecture | `aarch64-linux` |
 | CPU | 5 processor cores |
-| Memory | 6,144 MB (6 GiB) |
+| Memory | 10,240 MB (10 GiB) |
 | Virtual disk | 23.2 GB currently used (no snapshots) |
 | NixOS release | `26.11` (Zokor, Linux `6.18.66`) |
 | `system.stateVersion` | `26.11` |
@@ -45,6 +45,8 @@ Standalone Wayland compositors (`wlroots`/Umbriel, Niri, Hyprland) and OpenGL ES
   - Hyprland: `cursor:no_hardware_cursors = true`
 - **Dynamic window resize**: Standalone Wayland compositors need `/etc/vmware-tools/tools.conf` configured with `[resolutionKMS]` → `enable=true` plus the `vmware-wayland-autoresize` user service in [`services.nix`](services.nix), which listens to DRM hotplug events (`udevadm monitor -s drm`), reads the updated mode from `/sys/class/drm/card0-Virtual-1/modes`, and applies it via `wlr-randr --output Virtual-1 --custom-mode`.
 - **Clipboard sync**: Run `vmtoolsd -n vmusr` alongside `wl-clipboard` for host ↔ guest clipboard sharing in standalone Wayland sessions.
+- **Audio headroom (PipeWire)**: Virtualized `snd_hda_intel` audio in VMware Fusion triggers PipeWire `spa.audioconvert: out of buffers` loops and periodic video pauses under default low-latency quantums. [`services.nix`](services.nix) raises `default.clock.min-quantum`, `pulse.min.quantum`, and WirePlumber `api.alsa.headroom = 8192` / `api.alsa.period-size = 1024` (see [PipeWire Troubleshooting](https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Troubleshooting) and [NixOS Wiki: PipeWire](https://wiki.nixos.org/wiki/PipeWire)).
+- **Compositor backdrop blur**: `vmwgfx` rejects `umbrielfx` offscreen effect framebuffers (`fx_framebuffer.c:171`), so `[appearance.blur]` is kept disabled to avoid per-frame allocation errors.
 
 ---
 
