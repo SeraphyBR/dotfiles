@@ -10,8 +10,12 @@
   services.printing.enable = true;
   services.tailscale.enable = true;
 
-  # Virtualized HDA audio in VMware Fusion cannot sustain PipeWire's default low-latency
-  # quantums, causing spa.audioconvert "out of buffers" loops and periodic video stalls.
+  # Virtualized HDA audio in VMware Fusion (snd_hda_intel) has a 64 KiB ALSA prealloc
+  # buffer (8192 frames at S32LE stereo). WirePlumber's built-in alsa-vm.conf sets
+  # api.alsa.headroom = 8192 on VMware, which fills 100% of that buffer (avail = 0) and
+  # causes continuous spa.audioconvert "out of buffers" loops and periodic video pauses.
+  # Override it after alsa-vm.conf (z- prefix) with S16LE (16384-frame ring buffer) and
+  # a safe 2048-frame headroom.
   # References:
   # - https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Troubleshooting
   # - https://wiki.nixos.org/wiki/PipeWire
@@ -31,7 +35,7 @@
       };
     };
 
-    wireplumber.extraConfig."99-vmware-alsa" = {
+    wireplumber.extraConfig."z-vmware-alsa" = {
       "monitor.alsa.rules" = [
         {
           matches = [
@@ -39,9 +43,9 @@
             { "node.name" = "~alsa_input.*"; }
           ];
           actions.update-props = {
+            "audio.format" = "S16LE";
             "api.alsa.period-size" = 1024;
-            "api.alsa.headroom" = 8192;
-            "session.suspend-timeout-seconds" = 0;
+            "api.alsa.headroom" = 2048;
           };
         }
       ];

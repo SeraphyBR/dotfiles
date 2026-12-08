@@ -11,9 +11,9 @@ prefer_no_csd = true
 border_width = 2
 corner_radius = 10
 
-# Backdrop blur is disabled because vmwgfx rejects umbrielfx offscreen effect
-# framebuffers (fx_framebuffer.c:171 / gbm_bo_create), spamming errors every frame
-# with no visible blur. Re-enable on bare-metal GPUs if desired.
+# Backdrop blur and window popin animations are disabled because vmwgfx rejects
+# umbrielfx offscreen effect framebuffers (fx_framebuffer.c / gbm_bo_create),
+# spamming allocation errors without rendering effects. Re-enable on bare-metal GPUs.
 [appearance.blur]
 enabled = false
 optimized = true
@@ -23,6 +23,12 @@ noise = 0.02
 brightness = 0.9
 contrast = 0.9
 saturation = 1.1
+
+[animation.windows_in]
+enabled = false
+
+[animation.windows_out]
+enabled = false
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
