@@ -30,8 +30,10 @@
   # Apply VMware Fusion's updated kernel DRM mode on hotplug in wlroots sessions.
   # vmwgfx updates /sys/class/drm/card0-Virtual-1/modes line 1 via resolutionKMS,
   # while wlroots keeps its initial preferred mode cached unless --custom-mode is applied.
+  # Automatically switch between 2x (Retina / HiDPI) and 1x (1080p / 2K 16:9 external)
+  # based on mode dimensions, since vmwgfx reports 0mm x 0mm physical size.
   systemd.user.services.vmware-wayland-autoresize = {
-    description = "Sync Wayland output mode on VMware Fusion window resize";
+    description = "Sync Wayland output mode and scale on VMware Fusion window resize";
     wantedBy = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
@@ -43,7 +45,16 @@
         sync_mode() {
           mode="$(${pkgs.coreutils}/bin/head -n1 /sys/class/drm/card0-Virtual-1/modes 2>/dev/null || true)"
           if [ -n "$mode" ] && [ "$mode" != "$last_mode" ]; then
-            if ${pkgs.wlr-randr}/bin/wlr-randr --output Virtual-1 --custom-mode "$mode" 2>/dev/null; then
+            width="''${mode%%x*}"
+            height="''${mode#*x}"
+            height="''${height%%[^0-9]*}"
+            scale="1"
+            if [[ "$width" =~ ^[0-9]+$ && "$height" =~ ^[0-9]+$ ]]; then
+              if (( height > 1500 || width > 2600 )); then
+                scale="2"
+              fi
+            fi
+            if ${pkgs.wlr-randr}/bin/wlr-randr --output Virtual-1 --custom-mode "$mode" --scale "$scale" 2>/dev/null; then
               last_mode="$mode"
             fi
           fi
