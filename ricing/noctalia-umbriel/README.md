@@ -1,6 +1,6 @@
 # Noctalia + Umbriel
 
-Modern native Wayland desktop profile pairing **Noctalia v5**, **Umbriel**, **Luciole**, and **Noctalia Greeter** with an ocean-blue visual identity (`OceanBox` + `Nord`).
+Modern native Wayland desktop profile pairing **Noctalia v5**, **Umbriel**, **Luciole**, and **Noctalia Greeter** with a unified ocean-blue visual identity (`OceanBox`).
 
 ## Screenshots:
 
@@ -35,5 +35,5 @@ The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`
 
 ### Notes
 
-- **Editable GUI settings**: Noctalia v5 writes runtime GUI changes to `~/.local/state/noctalia/settings.toml` (overriding `~/.config/noctalia/config.toml`), while Zed (`OceanBox`) and T3 Code (`pt-BR`, `Fira Sans`/`Fira Code`, `OceanBox`) seed writable settings files on first activation and keep shared custom themes linked from [`home/.config/zed/themes/`](../../home/.config/zed/themes/), [`home/.t3/themes/`](../../home/.t3/themes/), and [`home/.config/kitty/themes/`](../../home/.config/kitty/themes/).
+- **Unified `OceanBox` theming & editable GUI settings**: Noctalia v5 loads the custom `OceanBox` palette from [`home/.config/noctalia/palettes/OceanBox.json`](../../home/.config/noctalia/palettes/OceanBox.json) and syncs it automatically to Luciole (`~/.config/luciole/colors.toml`) and Umbriel (`~/.config/umbriel/noctalia.toml`) via built-in templates. Runtime Noctalia GUI changes persist in `~/.local/state/noctalia/settings.toml`, while Zed and T3 Code seed writable settings files on first activation and link shared custom themes from [`home/.config/zed/themes/`](../../home/.config/zed/themes/), [`home/.t3/themes/`](../../home/.t3/themes/), and [`home/.config/kitty/themes/`](../../home/.config/kitty/themes/).
 - **Umbriel keybinds**: [`home/.config/umbriel/config.toml`](home/.config/umbriel/config.toml) defines explicit `[keybinds]` combining Umbriel/Noctalia defaults with AwesomeWM/AeroSpace ergonomics (`Mod` / `Mod+D` launcher, `Mod+Return` Kitty, `Mod+B` Chrome, `Mod+E` Zed, `Mod+Shift+F` Yazi, `Mod+Q` close, `Mod+HJKL` / arrows focus & move, `Mod+Minus`/`Mod+Equal` resize, `Mod+1..9` workspaces, `Mod+Tab` / `Mod+Escape` last workspace, `Mod+Slash` cheatsheet).

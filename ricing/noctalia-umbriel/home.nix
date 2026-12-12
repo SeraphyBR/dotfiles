@@ -10,13 +10,17 @@
       systemd.enable = true;
       settings = {
         shell = {
-          font = "Fira Sans";
+          font_family = "Fira Sans";
           settings_show_advanced = true;
         };
         theme = {
           mode = "dark";
-          source = "builtin";
-          builtin = "Nord";
+          source = "custom";
+          custom_palette = "OceanBox";
+          templates = {
+            enable_builtin_templates = true;
+            builtin_ids = [ "luciole" "umbriel" ];
+          };
         };
       };
     };
@@ -61,6 +65,7 @@
     xdg.configFile."umbriel/config.toml".source = ./home/.config/umbriel/config.toml;
     xdg.configFile."kitty/kitty.conf".source = ./home/.config/kitty/kitty.conf;
     xdg.configFile."kitty/themes".source = ../../home/.config/kitty/themes;
+    xdg.configFile."noctalia/palettes".source = ../../home/.config/noctalia/palettes;
     xdg.configFile."yazi".source = ./home/.config/yazi;
     xdg.configFile."zed/themes".source = ../../home/.config/zed/themes;
     xdg.dataFile."wallpapers".source = ../../home/wallpapers;

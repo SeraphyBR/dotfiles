@@ -5,6 +5,9 @@
 [general]
 mod_key = "Super"
 
+[include.optional]
+files = ["noctalia.toml"]
+
 [appearance]
 prefer_no_csd = true
 border_width = 2

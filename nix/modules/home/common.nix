@@ -1,5 +1,5 @@
 # Shared Home Manager configuration imported by all hosts.
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   home.username = "seraphybr";
@@ -10,7 +10,16 @@
   xdg.enable = true;
   xdg.userDirs = {
     enable = true;
+    createDirectories = true;
     setSessionVariables = false;
+    desktop = "${config.home.homeDirectory}/Área de trabalho";
+    documents = "${config.home.homeDirectory}/Documentos";
+    download = "${config.home.homeDirectory}/Downloads";
+    music = "${config.home.homeDirectory}/Músicas";
+    pictures = "${config.home.homeDirectory}/Imagens";
+    publicShare = "${config.home.homeDirectory}/Público";
+    templates = "${config.home.homeDirectory}/Modelos";
+    videos = "${config.home.homeDirectory}/Vídeos";
   };
 
   home.sessionVariables = {
