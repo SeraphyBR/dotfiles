@@ -8,6 +8,6 @@
 
   home.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/Git/dotfiles#vmware";
-    update = "sudo nix flake update --flake ~/Git/dotfiles";
+    update = "nix flake update --flake ~/Git/dotfiles";
   };
 }

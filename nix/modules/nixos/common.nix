@@ -30,7 +30,22 @@
     viAlias = true;
     vimAlias = true;
   };
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    # Print the expanded command (dimmed, on stderr) whenever an interactive alias runs.
+    interactiveShellInit = ''
+      _print_alias_expansion() {
+        local trimmed="''${1#"''${1%%[![:space:]]*}"}"
+        local cmd="''${trimmed%%[[:space:]]*}"
+        if (( $+aliases[$cmd] )); then
+          print -rn -- $'\e[2m→ ' >&2
+          print -r -- "$2"$'\e[0m' >&2
+        fi
+      }
+      autoload -Uz add-zsh-hook
+      add-zsh-hook preexec _print_alias_expansion
+    '';
+  };
 
   fonts.packages = with pkgs; [
     cantarell-fonts
