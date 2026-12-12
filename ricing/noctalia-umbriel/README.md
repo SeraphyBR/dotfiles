@@ -23,7 +23,7 @@ The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`
 | PDF Viewer        | [Zathura](https://pwmt.org/projects/zathura/)                                                                    |
 | Screenshot Tool   | [grim](https://sr.ht/~emersion/grim/) + [slurp](https://github.com/emersion/slurp) + [satty](https://github.com/gabm/Satty) |
 | Clipboard / Night | [wl-clipboard](https://github.com/bugaevc/wl-clipboard) + [cliphist](https://github.com/sentriz/cliphist) + [wlsunset](https://sr.ht/~kennylevinsen/wlsunset/) |
-| Terminal Emulator | [Kitty](https://sw.kovidgoyal.net/kitty/)                                                                        |
+| Terminal Emulator | [Kitty](https://sw.kovidgoyal.net/kitty/) (`OceanBox` theme)                                                     |
 | Shell             | [Zsh](https://www.zsh.org/) + [Starship](https://starship.rs/)                                                   |
 | Text Editor       | [Zed](https://zed.dev/) (`OceanBox` theme) / [Neovim](https://neovim.io/)                                        |
 | AI Agents         | [T3 Code](https://github.com/pingdotgg/t3code) (`t3code` + `t3code-desktop`) + [Antigravity CLI (`agy`)](https://antigravity.google/) via [`ai-tools.nix`](../../nix/modules/nixos/ai-tools.nix) |
@@ -35,5 +35,5 @@ The Nix modules for this profile are [`system.nix`](system.nix), [`programs.nix`
 
 ### Notes
 
-- **Editable GUI settings**: Noctalia v5 writes runtime GUI changes to `~/.local/state/noctalia/settings.toml` (overriding `~/.config/noctalia/config.toml`), while Zed (`OceanBox`) and T3 Code (`pt-BR`, `Fira Sans`/`Fira Code`, `OceanBox`) seed writable settings files on first activation and keep shared custom themes linked from [`home/.config/zed/themes/`](../../home/.config/zed/themes/) and [`home/.t3/themes/`](../../home/.t3/themes/).
-- **Umbriel keybinds**: [`home/.config/umbriel/config.toml`](home/.config/umbriel/config.toml) preserves Umbriel's built-in defaults (`Mod` launcher, `Mod+Return` Kitty, `Mod+Q` close, `Mod+O` overview, `Mod+1..9` workspaces).
+- **Editable GUI settings**: Noctalia v5 writes runtime GUI changes to `~/.local/state/noctalia/settings.toml` (overriding `~/.config/noctalia/config.toml`), while Zed (`OceanBox`) and T3 Code (`pt-BR`, `Fira Sans`/`Fira Code`, `OceanBox`) seed writable settings files on first activation and keep shared custom themes linked from [`home/.config/zed/themes/`](../../home/.config/zed/themes/), [`home/.t3/themes/`](../../home/.t3/themes/), and [`home/.config/kitty/themes/`](../../home/.config/kitty/themes/).
+- **Umbriel keybinds**: [`home/.config/umbriel/config.toml`](home/.config/umbriel/config.toml) defines explicit `[keybinds]` combining Umbriel/Noctalia defaults with AwesomeWM/AeroSpace ergonomics (`Mod` / `Mod+D` launcher, `Mod+Return` Kitty, `Mod+B` Chrome, `Mod+E` Zed, `Mod+Shift+F` Yazi, `Mod+Q` close, `Mod+HJKL` / arrows focus & move, `Mod+Minus`/`Mod+Equal` resize, `Mod+1..9` workspaces, `Mod+Tab` / `Mod+Escape` last workspace, `Mod+Slash` cheatsheet).
