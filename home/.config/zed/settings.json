@@ -61,6 +61,9 @@
   "colorize_brackets": true,
   "semantic_tokens": "combined",
   "preferred_line_length": 88,
+  "auto_install_extensions": {
+    "material-icon-theme": true,
+  },
   "icon_theme": "Material Icon Theme",
   "ui_font_size": 16,
   "buffer_font_size": 14.0,
