@@ -9,7 +9,12 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     home-manager = {
-      url = "https://github.com/nix-community/home-manager/archive/refs/heads/release-26.11.tar.gz";
+      url = "git+https://github.com/nix-community/home-manager?ref=release-26.11&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-darwin = {
+      url = "git+https://github.com/nix-darwin/nix-darwin?ref=nix-darwin-26.11&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -21,11 +26,11 @@
     # Kept intentionally without `follows = "nixpkgs"` so packages stay aligned
     # with Numtide's tested unstable pin and hit https://cache.numtide.com.
     llm-agents = {
-      url = "https://github.com/numtide/llm-agents.nix/archive/refs/heads/main.tar.gz";
+      url = "git+https://github.com/numtide/llm-agents.nix?ref=main&shallow=1";
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, ... }:
+  outputs = inputs@{ self, nixpkgs, home-manager, nix-darwin, ... }:
     let
       # Available desktop ricing profiles, independent of host hardware.
       ricings = {
@@ -67,6 +72,23 @@
             }
           ];
         };
+
+      mkDarwinHost = { system, hostConfig, homeConfig }:
+        nix-darwin.lib.darwinSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            { nixpkgs.hostPlatform = system; }
+            hostConfig
+            home-manager.darwinModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "hm-backup";
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.users.seraphybr = import homeConfig;
+            }
+          ];
+        };
     in
     {
       nixosConfigurations = {
@@ -84,6 +106,14 @@
           homeConfig = ./nix/hosts/y530/home.nix;
           defaultRicing = "awesome-legacy";
           extraRicings = [ ];
+        };
+      };
+
+      darwinConfigurations = {
+        macbook = mkDarwinHost {
+          system = "aarch64-darwin";
+          hostConfig = ./nix/hosts/macbook/configuration.nix;
+          homeConfig = ./nix/hosts/macbook/home.nix;
         };
       };
     };

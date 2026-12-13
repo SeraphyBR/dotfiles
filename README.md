@@ -44,10 +44,11 @@ Click any screenshot or title to open the profile's full gallery, package table,
 ## Structure
 
 - [`ricing/`](ricing/README.md) — Self-contained desktop profiles, profile-scoped packages, dotfiles, scripts, and assets
-- [`nix/hosts/`](nix/hosts/README.md) — Machine-specific NixOS configurations (`nixosConfigurations.<host>`)
+- [`nix/hosts/`](nix/hosts/README.md) — Machine-specific NixOS (`nixosConfigurations.<host>`) and macOS (`darwinConfigurations.<host>`) configurations
   - [`nix/hosts/vmware/`](nix/hosts/vmware/README.md) — `aarch64-linux` VMware Fusion guest (`noctalia-umbriel` default + `gnome-default` and `awesome-legacy` specialisations)
   - [`nix/hosts/y530/`](nix/hosts/y530/README.md) — `x86_64-linux` Lenovo Legion Y530 (`awesome-legacy` default + `gamer-nvidia` specialisation)
-- [`nix/modules/`](nix/modules/README.md) — Shared NixOS and Home Manager modules
+  - [`nix/hosts/macbook/`](nix/hosts/macbook/README.md) — `aarch64-darwin` Apple Silicon MacBook Air (`nix-darwin` + Home Manager + declarative Homebrew)
+- [`nix/modules/`](nix/modules/README.md) — Shared NixOS, Darwin, and Home Manager modules
 - [`nix/overlays/`](nix/overlays/README.md) — Nixpkgs overlays and pinned overrides
 - [`home/`](home/) — Shared user assets (wallpapers and Zed themes/settings)
 - [`docs/`](docs/README.md) — Architecture notes and documentation assets
@@ -76,6 +77,10 @@ sudo nixos-rebuild boot --flake .#<host>
 # Apply immediately on the target host (optionally selecting a specialisation)
 sudo nixos-rebuild switch --flake .#<host>
 sudo nixos-rebuild switch --flake .#vmware --specialisation awesome-legacy
+
+# macOS (nix-darwin): dry-run build and apply
+nix build .#darwinConfigurations.macbook.system
+sudo darwin-rebuild switch --flake .#macbook
 ```
 
 See [Architecture](docs/architecture.md) for ownership boundaries, multi-architecture rules, and submodule maintenance.

@@ -1,6 +1,6 @@
 # Nix Modules
 
-Shared NixOS and Home Manager modules imported across hosts.
+Shared NixOS, Darwin, and Home Manager modules imported across hosts.
 
 ## NixOS modules (`nixos/`)
 
@@ -8,8 +8,12 @@ Shared NixOS and Home Manager modules imported across hosts.
 - [`nixos/dev.nix`](nixos/dev.nix) — Global development toolchains (C/C++, Rust, Nix `nil`/`nixfmt`, Node.js, Java) imported by `nixos/common.nix`.
 - [`nixos/ai-tools.nix`](nixos/ai-tools.nix) — Opt-in AI coding agents (`antigravity-cli`, `t3code`, `t3code-desktop`) via `numtide/llm-agents.nix` with isolated Numtide binary cache (`cache.numtide.com`) and `programs.nix-ld`.
 
+## Darwin modules (`darwin/`)
+
+- [`darwin/common.nix`](darwin/common.nix) — Shared macOS `nix-darwin` defaults: flakes, `allowUnfree`, Touch ID `sudo` (`/etc/pam.d/sudo_local`), and system Zsh integration.
+
 ## Home Manager modules (`home/`)
 
-- [`home/common.nix`](home/common.nix) — Shared user defaults: Git identity, global CLI utilities, XDG directories, and global Kitty binary (without attaching Awesome Legacy's `kitty.conf`).
+- [`home/common.nix`](home/common.nix) — Cross-platform user defaults: Git identity + `gh` credential helper, global CLI utilities, Linux-gated XDG directories and Kitty binary.
 
 Host-specific configuration stays in [`nix/hosts/`](../hosts/README.md), and profile-specific desktop configuration lives in [`ricing/`](../../ricing/README.md).

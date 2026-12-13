@@ -1,14 +1,16 @@
-# Shared Home Manager configuration imported by all hosts.
-{ config, pkgs, ... }:
+# Shared Home Manager configuration imported by all hosts (Linux and macOS).
+{ config, lib, pkgs, ... }:
 
 {
   home.username = "seraphybr";
-  home.homeDirectory = "/home/seraphybr";
+  home.homeDirectory = lib.mkDefault (
+    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/seraphybr" else "/home/seraphybr"
+  );
 
   programs.home-manager.enable = true;
 
   xdg.enable = true;
-  xdg.userDirs = {
+  xdg.userDirs = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
     createDirectories = true;
     setSessionVariables = false;
@@ -27,19 +29,24 @@
     EDITOR = "nvim";
   };
 
-  home.packages = with pkgs; [
-    bat
-    curl
-    eza
-    fd
-    gh
-    git
-    htop
-    jq
-    kitty
-    ripgrep
-    wget
-  ];
+  home.packages =
+    with pkgs;
+    [
+      bat
+      curl
+      eza
+      fd
+      gh
+      git
+      htop
+      jq
+      ripgrep
+      wget
+    ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      # On macOS, Kitty is installed as a native Homebrew Cask (.app).
+      kitty
+    ];
 
   home.shellAliases = {
     ll = "eza -lah";
