@@ -35,4 +35,4 @@ Read [`README.md`](README.md) and [`docs/architecture.md`](docs/architecture.md)
 ## Documentation
 
 - Keep READMEs and `docs/` in concise, technical English without chat-like disclaimers or process narration.
-- Store README imagery in `docs/assets/`; do not commit temporary HTML previews or runtime evidence screenshots.
+- Store all README logos and screenshots locally under `docs/assets/` (`docs/assets/logos/`, `docs/assets/screenshots/`) instead of hotlinking external URLs; do not commit temporary HTML previews or runtime evidence screenshots.

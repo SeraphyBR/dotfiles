@@ -1,14 +1,33 @@
 # MacBook Air (`macbook`)
 
-`aarch64-darwin` Apple Silicon host managed via [`nix-darwin`](https://github.com/nix-darwin/nix-darwin) (`darwinConfigurations.macbook`) and Home Manager.
+![macOS logo](../../../docs/assets/logos/apple-macos.svg)
 
-## Modules
+macOS host configuration exposed as `darwinConfigurations.macbook`, managed via [`nix-darwin`](https://github.com/nix-darwin/nix-darwin) and Home Manager alongside declarative Homebrew casks.
 
-- [`configuration.nix`](configuration.nix) — Host identity (`MacBook-Air-de-SeraphyBR`), primary user (`seraphybr`), and `system.stateVersion = 6`
-- [`defaults.nix`](defaults.nix) — Opt-in macOS `system.defaults` overrides
-- [`homebrew.nix`](homebrew.nix) — Declarative Homebrew taps, formulae, and GUI casks (`onActivation.cleanup = "none"`)
-- [`home.nix`](home.nix) — Imports [`../../modules/home/common.nix`](../../modules/home/common.nix), macOS CLI tools, shared Kitty/Zed/T3 Code themes, AeroSpace, Kitty, Zsh, LazyVim, and writable Zed settings seeding
-- `home/` — Host-specific dotfiles (`.aerospace.toml`, `.p10k.zsh`, `.zprofile`, `.zshenv`, `.zshrc`, `.config/kitty/`, `.config/nvim/`)
+## Hardware specifications
+
+| Item | Value |
+| --- | --- |
+| Model | Apple MacBook Air (`Mac17,3`, `MDHG4BZ/A`) |
+| Architecture | `aarch64-darwin` |
+| SoC / CPU | Apple M5 — 10 cores (4 Super + 6 Efficiency) |
+| GPU | Apple M5 integrated 10-core GPU |
+| Memory | 24 GB unified memory |
+| Display | Built-in Liquid Retina (`2560×1664`) |
+| Storage | 1 TB APFS SSD (`/` + encrypted `/nix` APFS volume) |
+| OS | macOS `27.2.1` (`26B131`) |
+| `system.stateVersion` | `6` (`nix-darwin-26.11`) |
+| `home.stateVersion` | `26.11` |
+| Hostname | `MacBook-Air-de-SeraphyBR` |
+| Window manager | AeroSpace (`~/.aerospace.toml`) |
+
+## Configuration layout
+
+- [`configuration.nix`](configuration.nix) — Host entrypoint composing [`darwin/common.nix`](../../modules/darwin/common.nix), [`defaults.nix`](defaults.nix), and [`homebrew.nix`](homebrew.nix), setting hostname, `system.primaryUser`, and `system.stateVersion = 6`.
+- [`defaults.nix`](defaults.nix) — Opt-in macOS `system.defaults` overrides (kept empty unless explicit overrides are desired).
+- [`homebrew.nix`](homebrew.nix) — Declarative Homebrew taps (`nikitabobko/tap`), formulae (`cava`, `opencode`), and GUI casks (`onActivation.cleanup = "none"` so manual installs coexist safely).
+- [`home.nix`](home.nix) — Uses `home.stateVersion = "26.11"`, imports [`home/common.nix`](../../modules/home/common.nix), adds macOS CLI packages, links AeroSpace/Kitty/Zsh dotfiles and shared Kitty/Zed themes, installs T3 Code themes as regular files, and seeds writable Zed and LazyVim configs.
+- `home/` — Host-specific dotfiles (`.aerospace.toml`, `.p10k.zsh`, `.zprofile`, `.zshenv`, `.zshrc`, `.config/kitty/`, `.config/nvim/`).
 
 ## Usage
 
@@ -25,10 +44,14 @@ brew install --cask --adopt antigravity chatgpt deezer discord firefox \
 sudo darwin-rebuild switch --flake .#macbook
 ```
 
-## Manual Reinstall Checklist
+## Manual reinstall checklist
 
 Apps intentionally outside `nix-darwin` / Homebrew:
 
 - **Mac App Store:** Xcode, Apple Developer, WhatsApp, Prime Video, Delta, GarageBand, iMovie, Pages, Numbers, Keynote
 - **Standalone installers:** VMware Fusion (Broadcom portal), IRPF (Receita Federal)
 - **Launcher-managed games:** Hearthstone, World of Warcraft, Honkai Impact 3rd
+
+---
+
+macOS logo source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MacOS_wordmark_(2017).svg).

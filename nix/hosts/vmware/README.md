@@ -1,6 +1,6 @@
 # VMware Guest (`vmware`)
 
-![VMware logo](https://commons.wikimedia.org/wiki/Special:FilePath/Vmware.svg)
+![VMware logo](../../../docs/assets/logos/vmware.svg)
 
 NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`noctalia-umbriel`](../../../ricing/noctalia-umbriel/README.md) as the default boot desktop and exposes [`gnome-default`](../../../ricing/gnome-default/README.md) and [`awesome-legacy`](../../../ricing/awesome-legacy/README.md) as boot specialisations.
 

@@ -1,6 +1,6 @@
 # Lenovo Legion Y530 (`y530`)
 
-![Lenovo Legion logo](https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo%20Legion%20Logo.png)
+![Lenovo Legion logo](../../../docs/assets/logos/lenovo-legion.png)
 
 NixOS host configuration exposed as `nixosConfigurations.y530`. Uses [`awesome-legacy`](../../../ricing/awesome-legacy/README.md) as the base desktop and provides a host-specific `gamer-nvidia` boot specialisation.
 

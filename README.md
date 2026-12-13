@@ -31,7 +31,7 @@ Click any screenshot or title to open the profile's full gallery, package table,
     </td>
     <td align="center" width="50%">
       <a href="ricing/gnome-default/README.md">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GNOME_Shell.png" alt="GNOME Default" width="100%" />
+        <img src="docs/assets/screenshots/gnome-shell.png" alt="GNOME Default" width="100%" />
       </a>
       <br />
       <strong><a href="ricing/gnome-default/README.md">GNOME Default</a></strong>

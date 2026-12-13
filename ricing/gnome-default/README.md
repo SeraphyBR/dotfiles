@@ -4,7 +4,7 @@ Standard GNOME Shell desktop profile kept as a clean recovery specialisation on 
 
 ## Screenshots:
 
-![GNOME Shell](https://commons.wikimedia.org/wiki/Special:FilePath/GNOME_Shell.png)
+![GNOME Shell](../../docs/assets/screenshots/gnome-shell.png)
 
 ## Setup Description:
 
