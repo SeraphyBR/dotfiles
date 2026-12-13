@@ -24,10 +24,6 @@
     ".zprofile".source = ./home/.zprofile;
     ".zshenv".source = ./home/.zshenv;
     ".zshrc".source = ./home/.zshrc;
-
-    # Shared custom T3 Code themes (ForestBox & OceanBox).
-    ".t3/userdata/themes/forestbox.json".source = ../../../home/.t3/themes/forestbox.json;
-    ".t3/userdata/themes/oceanbox.json".source = ../../../home/.t3/themes/oceanbox.json;
   };
 
   xdg.configFile = {
@@ -36,6 +32,18 @@
     "kitty/themes".source = ../../../home/.config/kitty/themes;
     "zed/themes".source = ../../../home/.config/zed/themes;
   };
+
+  # Install shared T3 Code themes as regular files (not symlinks), since Electron/Node
+  # theme loaders using dirent.isFile() skip symlinks into /nix/store.
+  home.activation.installT3CodeThemes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "$HOME/.t3/userdata/themes"
+    rm -f "$HOME/.t3/userdata/themes/forestbox.json" \
+          "$HOME/.t3/userdata/themes/forestbox.json.hm-backup" \
+          "$HOME/.t3/userdata/themes/oceanbox.json" \
+          "$HOME/.t3/userdata/themes/oceanbox.json.hm-backup"
+    install -m 644 ${../../../home/.t3/themes/forestbox.json} "$HOME/.t3/userdata/themes/forestbox.json"
+    install -m 644 ${../../../home/.t3/themes/oceanbox.json} "$HOME/.t3/userdata/themes/oceanbox.json"
+  '';
 
   # Seed writable Zed settings when absent (matches ricing/noctalia-umbriel/home.nix).
   home.activation.seedZedSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

@@ -10,4 +10,10 @@
 
   # Enable system-wide Zsh integration (/etc/zshrc, completion paths, Nix PATH).
   programs.zsh.enable = true;
+
+  # Ensure Homebrew binaries are available in non-login shells too.
+  environment.systemPath = [
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
+  ];
 }
