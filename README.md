@@ -77,6 +77,7 @@ nh os switch                              # NixOS on y530 (hostname matches flak
 nh darwin switch -H macbook               # macOS (nix-darwin): apply immediately
 nh search <query>                         # Search nixpkgs via search.nixos.org
 nh clean all --keep 5                     # Manually prune old generations and gcroots
+nix-gh-token                              # Configure a read-only GitHub PAT in ~/.config/nix/nix.conf (5000 req/h)
 ```
 
 #### Native equivalents (without `nh`)

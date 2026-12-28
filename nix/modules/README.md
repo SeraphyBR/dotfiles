@@ -14,6 +14,7 @@ Shared NixOS, Darwin, and Home Manager modules imported across hosts.
 
 ## Home Manager modules (`home/`)
 
-- [`home/common.nix`](home/common.nix) — Cross-platform user defaults: Git identity + `gh` credential helper, global CLI utilities, Linux-gated XDG directories and Kitty binary.
+- [`home/common.nix`](home/common.nix) — Cross-platform user defaults: Git identity + `gh` credential helper, global CLI utilities, Linux-gated XDG directories and Kitty binary, importing [`home/scripts/`](home/scripts/default.nix).
+- [`home/scripts/default.nix`](home/scripts/default.nix) — Custom cross-platform helper scripts packaged via `writeShellApplication` (currently `nix-gh-token` for setting up `~/.config/nix/nix.conf`).
 
 Host-specific configuration stays in [`nix/hosts/`](../hosts/README.md), and profile-specific desktop configuration lives in [`ricing/`](../../ricing/README.md).

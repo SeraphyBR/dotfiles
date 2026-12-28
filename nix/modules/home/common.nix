@@ -2,6 +2,7 @@
 { config, lib, pkgs, ... }:
 
 {
+  imports = [ ./scripts ];
   home.username = "seraphybr";
   home.homeDirectory = lib.mkDefault (
     if pkgs.stdenv.hostPlatform.isDarwin then "/Users/seraphybr" else "/home/seraphybr"
