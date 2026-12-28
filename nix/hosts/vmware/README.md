@@ -30,8 +30,8 @@ NixOS guest configuration exposed as `nixosConfigurations.vmware`. Runs [`noctal
 - [`hardware.nix`](hardware.nix) — Generated VMware hardware and Btrfs/FAT32/swap filesystem definitions.
 - [`network.nix`](network.nix) & [`users.nix`](users.nix) — Hostname (`nixos`) and `seraphybr` account groups.
 - [`packages.nix`](packages.nix) & [`services.nix`](services.nix) — `fuse3`, printing, Tailscale, VMware guest tools, `[resolutionKMS]` `tools.conf`, `WLR_NO_HARDWARE_CURSORS=1`, and the `vmware-vmblock-fuse` `systemd.mounts` workaround.
-- [`home.nix`](home.nix) — Uses `home.stateVersion = "26.11"`, imports [`home/common.nix`](../../modules/home/common.nix), and defines VMware `rebuild`/`update` aliases.
-- **Extra ricing specialisations**: Composed in [`flake.nix`](../../../flake.nix) via `defaultRicing = "noctalia-umbriel"` and `extraRicings = [ "gnome-default" "awesome-legacy" ]` (`inheritParentConfig = false`), keeping all three profiles completely isolated without `mkForce` overrides.
+- [`home.nix`](home.nix) — Uses `home.stateVersion = "26.11"` and imports [`home/common.nix`](../../modules/home/common.nix).
+- **Extra ricing specialisations**: Composed in [`flake.nix`](../../../flake.nix) via `defaultRicing = "noctalia-umbriel"` and `extraRicings = [ "gnome-default" "awesome-legacy" ]` (`inheritParentConfig = false`), keeping all three profiles completely isolated without `mkForce` overrides and writing `/etc/specialisation` for [`nh`](https://github.com/nix-community/nh) detection.
 
 ## Wayland compositor requirements
 

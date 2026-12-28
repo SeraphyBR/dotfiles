@@ -57,16 +57,31 @@ Click any screenshot or title to open the profile's full gallery, package table,
 
 ### Requirements
 
-- **NixOS** (`26.11` target) with `flakes` and `nix-command` enabled (`nix.settings.experimental-features = [ "nix-command" "flakes" ];`)
+- **NixOS** or **macOS** (`nix-darwin`, `26.11` target) with `flakes` and `nix-command` enabled (`nix.settings.experimental-features = [ "nix-command" "flakes" ];`)
 - **Git** (needed to fetch pinned submodules used by `awesome-legacy`)
 
 ### Clone & rebuild
 
+[`nh`](https://github.com/nix-community/nh) is enabled globally across NixOS and macOS hosts (`NH_FLAKE` defaults to `~/Git/dotfiles`, with `NH_ASK=1` to confirm package diffs before activating) as the preferred CLI for switching, searching packages, and manual garbage collection. Active NixOS specialisations expose `/etc/specialisation` so `nh os switch` preserves the booted specialisation automatically.
+
 ```sh
 # Clone with pinned Git submodules
-git clone --recurse-submodules https://github.com/SeraphyBR/dotfiles.git
-cd dotfiles
+git clone --recurse-submodules https://github.com/SeraphyBR/dotfiles.git ~/Git/dotfiles
+cd ~/Git/dotfiles
 
+# Preferred workflow with nh (pass -H when the flake host differs from the local hostname)
+nh os switch -H vmware                    # NixOS: apply immediately (asks confirmation via NH_ASK=1)
+nh os switch -H vmware -s awesome-legacy  # NixOS: switch to a specific specialisation
+nh os boot -H vmware                      # NixOS: next boot (recommended when changing display managers)
+nh os switch                              # NixOS on y530 (hostname matches flake output)
+nh darwin switch -H macbook               # macOS (nix-darwin): apply immediately
+nh search <query>                         # Search nixpkgs via search.nixos.org
+nh clean all --keep 5                     # Manually prune old generations and gcroots
+```
+
+#### Native equivalents (without `nh`)
+
+```sh
 # Validate evaluation/build without modifying the running system
 nixos-rebuild dry-build --flake .#vmware
 nixos-rebuild dry-build --flake .#y530

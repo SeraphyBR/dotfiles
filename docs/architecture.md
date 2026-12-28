@@ -27,7 +27,7 @@
 
 Global or shared package installation is kept separate from legacy dotfile ownership:
 
-- **Zsh**, **Neovim**, **Fastfetch**, and dev toolchains are enabled globally via [`nixos/common.nix`](../nix/modules/nixos/common.nix), and **Kitty** plus base CLI tools are installed globally via [`home/common.nix`](../nix/modules/home/common.nix).
+- **Zsh**, **Neovim**, **Fastfetch**, **[`nh`](https://github.com/nix-community/nh)**, and dev toolchains are enabled globally via [`nixos/common.nix`](../nix/modules/nixos/common.nix) (with `nh` also enabled on macOS via [`darwin/common.nix`](../nix/modules/darwin/common.nix)), and **Kitty** plus base CLI tools are installed globally via [`home/common.nix`](../nix/modules/home/common.nix). All NixOS specialisations write `/etc/specialisation` so `nh os switch` preserves the booted specialisation.
 - Their customized configs (`.zshrc`, `.zshenv`, `.zlogin`, `.p10k.zsh`, `kitty.conf`, `nvim/`) belong exclusively to [`awesome-legacy`](../ricing/awesome-legacy/README.md), alongside `awesome`, `rofi`, `ranger`, `cava`, `mpd`, `ncmpcpp`, `zathura`, `qutebrowser`, and legacy scripts.
 - [`awesome-legacy/home.nix`](../ricing/awesome-legacy/home.nix) and [`awesome-legacy/programs.nix`](../ricing/awesome-legacy/programs.nix) gate these dotfiles and packages on `osConfig.services.xserver.windowManager.awesome.enable` so they do not leak into other desktop profiles.
 

@@ -4,13 +4,13 @@ Shared NixOS, Darwin, and Home Manager modules imported across hosts.
 
 ## NixOS modules (`nixos/`)
 
-- [`nixos/common.nix`](nixos/common.nix) — Shared system defaults: flakes, `allowUnfree`, locale/timezone, NetworkManager, PipeWire, OpenSSH, Zsh, Neovim, shared fonts, global CLI tools (including `fastfetch`), and dev toolchains.
+- [`nixos/common.nix`](nixos/common.nix) — Shared system defaults: flakes, `allowUnfree`, [`nh`](https://github.com/nix-community/nh) (`NH_FLAKE=/home/seraphybr/Git/dotfiles`, `NH_ASK=1`), locale/timezone, NetworkManager, PipeWire, OpenSSH, Zsh, Neovim, shared fonts, global CLI tools (including `fastfetch`), and dev toolchains.
 - [`nixos/dev.nix`](nixos/dev.nix) — Global development toolchains (C/C++, Rust, Nix `nil`/`nixfmt`, Node.js, Java) imported by `nixos/common.nix`.
 - [`nixos/ai-tools.nix`](nixos/ai-tools.nix) — Opt-in AI coding agents (`antigravity-cli`, `t3code`, `t3code-desktop`) via `numtide/llm-agents.nix` with isolated Numtide binary cache (`cache.numtide.com`) and `programs.nix-ld`.
 
 ## Darwin modules (`darwin/`)
 
-- [`darwin/common.nix`](darwin/common.nix) — Shared macOS `nix-darwin` defaults: flakes, `allowUnfree`, Touch ID `sudo` (`/etc/pam.d/sudo_local`), and system Zsh integration.
+- [`darwin/common.nix`](darwin/common.nix) — Shared macOS `nix-darwin` defaults: flakes, `allowUnfree`, [`nh`](https://github.com/nix-community/nh) (`NH_FLAKE=/Users/seraphybr/Git/dotfiles`, `NH_ASK=1`), Touch ID `sudo` (`/etc/pam.d/sudo_local`), Homebrew `systemPath`, and system Zsh integration.
 
 ## Home Manager modules (`home/`)
 

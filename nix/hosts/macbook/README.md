@@ -31,14 +31,23 @@ macOS host configuration exposed as `darwinConfigurations.macbook`, managed via 
 
 ## Usage
 
+[`nh`](https://github.com/nix-community/nh) is enabled globally via [`darwin/common.nix`](../../modules/darwin/common.nix) (`NH_FLAKE=/Users/seraphybr/Git/dotfiles`, `NH_ASK=1`).
+
 ```sh
-# Dry-run evaluation and build without modifying the system
-nix build .#darwinConfigurations.macbook.system
+# Preferred: apply configuration with nh (prompts after showing package diff)
+nh darwin switch -H macbook
 
 # First-time adoption of existing .app bundles in /Applications before switch
 brew install --cask --adopt antigravity chatgpt deezer discord firefox \
   google-chrome jetbrains-toolbox lm-studio microsoft-edge steam t3-code \
   telegram unsloth visual-studio-code zed
+```
+
+Native equivalents (without `nh`):
+
+```sh
+# Dry-run evaluation and build without modifying the system
+nix build .#darwinConfigurations.macbook.system
 
 # Apply configuration
 sudo darwin-rebuild switch --flake .#macbook

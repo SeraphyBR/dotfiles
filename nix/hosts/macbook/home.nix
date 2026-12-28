@@ -13,11 +13,6 @@
     ranger
   ];
 
-  home.shellAliases = {
-    rebuild = "sudo darwin-rebuild switch --flake ~/Git/dotfiles#macbook";
-    update = "nix flake update --flake ~/Git/dotfiles";
-  };
-
   home.file = {
     ".aerospace.toml".source = ./home/.aerospace.toml;
     ".p10k.zsh".source = ./home/.p10k.zsh;

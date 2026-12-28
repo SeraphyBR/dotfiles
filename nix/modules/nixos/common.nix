@@ -1,11 +1,18 @@
 # Shared NixOS base imported by all hosts.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [ ./dev.nix ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
+
+  programs.nh = {
+    enable = true;
+    flake = lib.mkDefault "/home/seraphybr/Git/dotfiles";
+  };
+  # Require confirmation after showing the package diff before activating (`nh --ask`).
+  environment.variables.NH_ASK = "1";
 
   time.timeZone = "America/Sao_Paulo";
   i18n.defaultLocale = "pt_BR.UTF-8";
